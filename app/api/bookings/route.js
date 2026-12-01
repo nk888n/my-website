@@ -8,7 +8,7 @@ const OPEN_MINUTES=480,CLOSE_MINUTES=1140,SLOT_MINUTES=30,BUFFER_MINUTES=30;
 const db=()=>createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}});
 const esc=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const digits=v=>String(v||"").replace(/\D/g,"");
-const validNaPhone=value=>{const raw=String(value||"").trim();if(!/^\\+?[0-9\\s().-]+$/.test(raw))return false;const d=digits(raw),n=d.length===11&&d[0]==="1"?d.slice(1):d;if(n.length!==10)return false;const area=n.slice(0,3),exchange=n.slice(3,6);return /^[2-9]\d{2}$/.test(area)&&area.slice(1)!=="11"&&/^[2-9]\d{2}$/.test(exchange)&&exchange.slice(1)!=="11";};
+const validNaPhone=value=>{const raw=String(value||"").trim();if(!/^\+?[0-9\s().-]+$/.test(raw))return false;const d=digits(raw),n=d.length===11&&d[0]==="1"?d.slice(1):d;if(n.length!==10)return false;const area=n.slice(0,3),exchange=n.slice(3,6);return /^[2-9]\d{2}$/.test(area)&&area.slice(1)!=="11"&&/^[2-9]\d{2}$/.test(exchange)&&exchange.slice(1)!=="11";};
 function mins(t){const m=/^(\d{2}):(\d{2})$/.exec(String(t));return m?Number(m[1])*60+Number(m[2]):-1}
 function labelTime(n){const h=Math.floor(Number(n)/60),m=Number(n)%60,s=h>=12?"PM":"AM",hh=h%12||12;return `${hh}:${String(m).padStart(2,"0")} ${s}`}
 function facialAddonIds(){return ["dermaplaning-addon","led-therapy","high-frequency-full","ice-globe-massage","hot-stone-facial-massage","ultrasonic-deep-infusion","extended-face-neck-massage"]}
