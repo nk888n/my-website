@@ -46,13 +46,13 @@ if(customerId){
  if(!p||String(p.email).toLowerCase()!==email)return NextResponse.json({error:"Please choose a valid customer profile for this email."},{status:400});
  customerProfileName=String(p.name||"").trim();
  if(!customerProfileName)return NextResponse.json({error:"This customer profile is missing a valid name."},{status:400});
- if(!p.phone){if(!validNaPhone(suppliedPhone))return NextResponse.json({error:"Please add a valid 10-digit Canada or US phone number to your profile."},{status:400});const {error:phoneError}=await c.from("customer_profiles").update({phone:suppliedPhone}).eq("id",customerId);if(phoneError)throw phoneError}
+ if(!validNaPhone(suppliedPhone))return NextResponse.json({error:"Please enter a valid 10-digit Canada or US phone number."},{status:400});if(String(p.phone||"").trim()!==suppliedPhone){const {error:phoneError}=await c.from("customer_profiles").update({phone:suppliedPhone}).eq("id",customerId);if(phoneError)throw phoneError}
 }else{
  if(!validNaPhone(suppliedPhone))return NextResponse.json({error:"Please enter a valid 10-digit Canada or US phone number."},{status:400});
  const {data:profiles,error}=await c.from("customer_profiles").select("id,name,email,phone").ilike("email",email).order("name");
  if(error&&error.code!=="42P01")throw error;
  const matches=profiles||[],exact=matches.find(p=>p.name.trim().toLowerCase()===b.name.trim().toLowerCase());
- if(exact){customerId=exact.id;if(!exact.phone){const {error:phoneError}=await c.from("customer_profiles").update({phone:suppliedPhone}).eq("id",customerId);if(phoneError)throw phoneError}}
+ if(exact){customerId=exact.id;if(String(exact.phone||"").trim()!==suppliedPhone){const {error:phoneError}=await c.from("customer_profiles").update({phone:suppliedPhone}).eq("id",customerId);if(phoneError)throw phoneError}}
  else{const {data:p,error:pe}=await c.from("customer_profiles").insert({name:b.name.trim(),email,phone:suppliedPhone}).select("id").single();if(pe&&pe.code!=="42P01")throw pe;customerId=p?.id||null}
 }
 const fees=await outstandingFees(c,customerId,email);if(fees.length&&!b.confirmOutstandingFees)return NextResponse.json({feeConfirmation:true,fees:fees.map(f=>({amount:Number(f.amount),reason:f.reason||"Outstanding fee"}))},{status:409});
