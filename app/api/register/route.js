@@ -12,7 +12,6 @@ export async function POST(req){
  try{
   const b=await req.json(),name=clean(b.name),email=clean(b.email).toLowerCase(),phone=clean(b.phone),customerId=clean(b.customerId),createNew=!!b.createNew;
   if(name.length<2||!/^\S+@\S+\.\S+$/.test(email))return NextResponse.json({error:"Please enter your full name and a valid email."},{status:400});
-  if(!customerId&&digits(phone).length<7)return NextResponse.json({error:"Please enter a valid phone number."},{status:400});
   const c=db();
   if(customerId){
    const {data:invited,error:ie}=await c.from("customer_profiles").select("id,name,email,phone,address,internal_notes").eq("id",customerId).maybeSingle();
@@ -26,10 +25,18 @@ export async function POST(req){
   const exact=(matches||[]).find(p=>p.name.trim().toLowerCase()===name.toLowerCase());
   if(createNew&&exact)return NextResponse.json({error:"This name is already used with this email. Please enter a different name for the new customer."},{status:409});
   if(!createNew&&exact){
-   const {data:updated,error}=await c.from("customer_profiles").update({phone}).eq("id",exact.id).select("id,name,email,phone,address,internal_notes").single();
-   if(error)throw error;
+   const cleanPhone=digits(phone);
+   if(phone&&cleanPhone.length<7)return NextResponse.json({error:"Please enter a valid phone number."},{status:400});
+   const updateFields=phone?{phone}: {};
+   let updated=exact;
+   if(phone){
+    const {data,error}=await c.from("customer_profiles").update(updateFields).eq("id",exact.id).select("id,name,email,phone,address,internal_notes").single();
+    if(error)throw error;
+    updated=data;
+   }
    return NextResponse.json({ok:true,customer:updated,message:"Your VALE BEAUTY profile is ready."});
   }
+  if(digits(phone).length<7)return NextResponse.json({error:"Please enter a valid phone number."},{status:400});
   const {data:customer,error}=await c.from("customer_profiles").insert({name,email,phone}).select("id,name,email,phone,address,internal_notes").single();
   if(error)throw error;
   const base=siteUrl();
