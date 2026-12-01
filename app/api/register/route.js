@@ -10,7 +10,7 @@ const siteUrl=()=>String(process.env.NEXT_PUBLIC_SITE_URL||"http://localhost:300
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export async function POST(req){
  try{
-  const b=await req.json(),name=clean(b.name),email=clean(b.email).toLowerCase(),phone=clean(b.phone),customerId=clean(b.customerId);
+  const b=await req.json(),name=clean(b.name),email=clean(b.email).toLowerCase(),phone=clean(b.phone),customerId=clean(b.customerId),createNew=!!b.createNew;
   if(name.length<2||!/^\S+@\S+\.\S+$/.test(email))return NextResponse.json({error:"Please enter your full name and a valid email."},{status:400});
   if(!customerId&&digits(phone).length<7)return NextResponse.json({error:"Please enter a valid phone number."},{status:400});
   const c=db();
@@ -24,19 +24,12 @@ export async function POST(req){
   const {data:matches,error:me}=await c.from("customer_profiles").select("id,name,email,phone,address,internal_notes").ilike("email",email).order("name");
   if(me)throw me;
   const exact=(matches||[]).find(p=>p.name.trim().toLowerCase()===name.toLowerCase());
-  if(exact){
-   if(exact.phone&&digits(exact.phone)!==digits(phone))return NextResponse.json({error:"This email already has a saved phone number. Please check the number or contact us to update your profile."},{status:409});
-   if(!exact.phone){
-    const {data:updated,error}=await c.from("customer_profiles").update({phone}).eq("id",exact.id).select("id,name,email,phone,address,internal_notes").single();
-    if(error)throw error;
-    return NextResponse.json({ok:true,customer:updated,message:"Your VALE BEAUTY profile is ready."});
-   }
-   return NextResponse.json({ok:true,customer:exact,message:"Your VALE BEAUTY profile is ready."});
+  if(createNew&&exact)return NextResponse.json({error:"This name is already used with this email. Please enter a different name for the new customer."},{status:409});
+  if(!createNew&&exact){
+   const {data:updated,error}=await c.from("customer_profiles").update({phone}).eq("id",exact.id).select("id,name,email,phone,address,internal_notes").single();
+   if(error)throw error;
+   return NextResponse.json({ok:true,customer:updated,message:"Your VALE BEAUTY profile is ready."});
   }
-  const {data:phoneMatches,error:pe}=await c.from("customer_profiles").select("id,name,email,phone").not("phone","is",null).limit(500);
-  if(pe)throw pe;
-  const phoneOwner=(phoneMatches||[]).find(p=>digits(p.phone)===digits(phone));
-  if(phoneOwner)return NextResponse.json({error:"This phone number is already connected to another customer profile. Please check it or contact us."},{status:409});
   const {data:customer,error}=await c.from("customer_profiles").insert({name,email,phone}).select("id,name,email,phone,address,internal_notes").single();
   if(error)throw error;
   const base=siteUrl();
