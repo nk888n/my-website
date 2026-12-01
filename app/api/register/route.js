@@ -6,6 +6,7 @@ const db=()=>createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_
 async function audit(c,action,entity_type,entity_id,email,details={}){const {error}=await c.from("admin_audit_log").insert({action,entity_type,entity_id:String(entity_id||""),email:email||null,details});if(error)console.error("REGISTER AUDIT FAILED",error)}
 const clean=v=>String(v||"").trim();
 const digits=v=>clean(v).replace(/\D/g,"");
+const validNaPhone=value=>{const d=digits(value),n=d.length===11&&d[0]==="1"?d.slice(1):d;if(n.length!==10)return false;const area=n.slice(0,3),exchange=n.slice(3,6);return /^[2-9]\d{2}$/.test(area)&&area.slice(1)!=="11"&&/^[2-9]\d{2}$/.test(exchange)&&exchange.slice(1)!=="11";};
 const siteUrl=()=>String(process.env.NEXT_PUBLIC_SITE_URL||"http://localhost:3000").replace(/\/+$/g,"");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export async function POST(req){
@@ -25,8 +26,7 @@ export async function POST(req){
   const exact=(matches||[]).find(p=>p.name.trim().toLowerCase()===name.toLowerCase());
   if(createNew&&exact)return NextResponse.json({error:"This name is already used with this email. Please enter a different name for the new customer."},{status:409});
   if(!createNew&&exact){
-   const cleanPhone=digits(phone);
-   if(phone&&cleanPhone.length<7)return NextResponse.json({error:"Please enter a valid phone number."},{status:400});
+   if(phone&&!validNaPhone(phone))return NextResponse.json({error:"Please enter a valid 10-digit Canada or US phone number."},{status:400});
    const updateFields=phone?{phone}: {};
    let updated=exact;
    if(phone){
@@ -36,7 +36,7 @@ export async function POST(req){
    }
    return NextResponse.json({ok:true,customer:updated,message:"Your VALE BEAUTY profile is ready."});
   }
-  if(digits(phone).length<7)return NextResponse.json({error:"Please enter a valid phone number."},{status:400});
+  if(!validNaPhone(phone))return NextResponse.json({error:"Please enter a valid 10-digit Canada or US phone number."},{status:400});
   const {data:customer,error}=await c.from("customer_profiles").insert({name,email,phone}).select("id,name,email,phone,address,internal_notes").single();
   if(error)throw error;
   const base=siteUrl();
