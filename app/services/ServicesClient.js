@@ -37,7 +37,6 @@ function Card({s,onSelect,selected,onRemove,discount,reward}){
       </div>
       <div className="cardbody">
         <div className="row">
-          <span>{s.duration} min</span>
           <span className="price">
             {free ? (
               <><del>CA${s.price.toFixed(2)}</del> <strong>FREE</strong></>
@@ -45,6 +44,7 @@ function Card({s,onSelect,selected,onRemove,discount,reward}){
               <><del>CA${s.price.toFixed(2)}</del> <strong>CA${newPrice.toFixed(2)}</strong></>
             ) : "CA$" + s.price.toFixed(2) }
           </span>
+          <span>{s.duration} min</span>
         </div>
         {free ? (
           <div className="discountBadge" style={{background:"#fbf2df",color:"#8d6b2f"}}>YOUR GIFT · FREE</div>
