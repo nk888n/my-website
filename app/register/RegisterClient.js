@@ -7,18 +7,18 @@ export default function RegisterClient({invite=null}){
  useEffect(()=>{if(!invite?.customerId||!invite?.email||!invite?.name)return;let dead=false;setBusy(true);setMsg("Connecting your profile and special offers…");fetch("/api/register",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({customerId:invite.customerId,email:invite.email,name:invite.name})}).then(async r=>{const j=await r.json();if(!r.ok)throw Error(j.error||"This offer link is not valid.");if(dead)return;localStorage.setItem(KEY,JSON.stringify({id:j.customer.id,name:j.customer.name,email:j.customer.email,phone:j.customer.phone||""}));window.dispatchEvent(new Event("vale-customer-session-changed"));setMsg("Your profile is connected ✨ Taking you to your special offers…");setTimeout(()=>router.push("/services"),500)}).catch(e=>{if(!dead)setMsg(e.message)}).finally(()=>{if(!dead)setBusy(false)});return()=>{dead=true}},[invite?.customerId,invite?.email,invite?.name]);
  useEffect(()=>{
   const e=email.trim().toLowerCase();
-  if(!/^\\S+@\\S+\\.\\S+$/.test(e)){setProfiles([]);return}
+  if(!/^\S+@\S+\.\S+$/.test(e)){setProfiles([]);return}
   let dead=false;setLoading(true);
   fetch("/api/customers?"+new URLSearchParams({email:e}).toString(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!dead)setProfiles(j.customers||[])}).catch(()=>{if(!dead)setProfiles([])}).finally(()=>{if(!dead)setLoading(false)});
   return()=>{dead=true};
  },[email,step]);
- function continueEmail(e){e.preventDefault();if(!/^\\S+@\\S+\\.\\S+$/.test(email.trim()))return setMsg("Please enter a valid email address.");setMsg("");setStep(2);}
+ function continueEmail(e){e.preventDefault();if(!/^\S+@\S+\.\S+$/.test(email.trim()))return setMsg("Please enter a valid email address.");setMsg("");setStep(2);}
  function choose(p){setSelected(p);setNewUser(false);setName(p.name);setMsg("");}
  function chooseNew(){setSelected(null);setNewUser(true);setName("");setMsg("");}
  async function submit(e){
   e.preventDefault();
   if(!selected&&!name.trim())return setMsg("Please choose your profile or enter your full name.");
-  if(phone.replace(/\\D/g,"").length<7)return setMsg("Please enter a valid phone number.");
+  if(phone.replace(/\D/g,"").length<7)return setMsg("Please enter a valid phone number.");
   setBusy(true);setMsg("");
   try{
    const r=await fetch("/api/register",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,email,phone,createNew:newUser})}),j=await r.json();
