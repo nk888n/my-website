@@ -40,10 +40,10 @@ function Card({s,onSelect,selected,onRemove,discount,reward}){
           <span>{s.duration} min</span>
           <span className="price">
             {free ? (
-              <><del>${s.price}</del> <strong>FREE</strong></>
+              <><del>CA${s.price.toFixed(2)}</del> <strong>FREE</strong></>
             ) : (discount || winnerOff>0) ? (
-              <><del>${s.price}</del> <strong>${newPrice.toFixed(2)}</strong></>
-            ) : `${s.price}`}
+              <><del>CA${s.price.toFixed(2)}</del> <strong>CA${newPrice.toFixed(2)}</strong></>
+            ) : `CA${s.price.toFixed(2)}` }
           </span>
         </div>
         {free ? (
@@ -263,7 +263,7 @@ export default function ServicesClient({sections,initialSelection}){
               return (
                 <div className="selectionItem" key={s.id}>
                   <span>
-                    {s.name} — {free ? <><del>${s.price}</del> <strong>FREE</strong></> : (d||winnerOff>0) ? <><del>${s.price}</del> <strong>${(s.price-da).toFixed(2)}</strong></> : `${s.price}`} · {s.duration} min
+                    {s.name} — {free ? <><del>CA${s.price.toFixed(2)}</del> <strong>FREE</strong></> : (d||winnerOff>0) ? <><del>CA${s.price.toFixed(2)}</del> <strong>CA${(s.price-da).toFixed(2)}</strong></> : `CA${s.price.toFixed(2)}`} · {s.duration} min
                   </span>
                   <button type="button" className="textRemove" onClick={()=>remove(s)}>Remove</button>
                 </div>
