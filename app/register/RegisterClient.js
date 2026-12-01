@@ -7,7 +7,7 @@ export default function RegisterClient({invite=null}){
  useEffect(()=>{if(!invite?.customerId||!invite?.email||!invite?.name)return;let dead=false;setBusy(true);setMsg("Connecting your profile and special offers…");fetch("/api/register",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({customerId:invite.customerId,email:invite.email,name:invite.name})}).then(async r=>{const j=await r.json();if(!r.ok)throw Error(j.error||"This offer link is not valid.");if(dead)return;localStorage.setItem(KEY,JSON.stringify({id:j.customer.id,name:j.customer.name,email:j.customer.email,phone:j.customer.phone||""}));window.dispatchEvent(new Event("vale-customer-session-changed"));setMsg("Your profile is connected ✨ Taking you to your special offers…");setTimeout(()=>router.push("/services"),500)}).catch(e=>{if(!dead)setMsg(e.message)}).finally(()=>{if(!dead)setBusy(false)});return()=>{dead=true}},[invite?.customerId,invite?.email,invite?.name]);
  useEffect(()=>{
   const e=email.trim().toLowerCase(),p=phone.trim();
-  const validEmail=/^\\S+@\\S+\\.\\S+$/.test(e),validPhone=p.replace(/\\D/g,"").length>=7;
+  const validEmail=/^\S+@\S+\.\S+$/.test(e),validPhone=p.replace(/\D/g,"").length>=7;
   setSelected(null);setNewUser(false);
   if(!validEmail&&!validPhone){setProfiles([]);setName("");return}
   let dead=false;setLoading(true);
@@ -25,7 +25,7 @@ export default function RegisterClient({invite=null}){
  async function submit(e){
   e.preventDefault();
   if(!name.trim())return setMsg("Please choose your profile or enter your full name.");
-  if(phone.replace(/\\D/g,"").length<7)return setMsg("Please enter a valid phone number.");
+  if(phone.replace(/\D/g,"").length<7)return setMsg("Please enter a valid phone number.");
   setBusy(true);setMsg("");
   try{
    const r=await fetch("/api/register",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,email,phone})}),j=await r.json();
@@ -34,7 +34,7 @@ export default function RegisterClient({invite=null}){
    window.dispatchEvent(new Event("vale-customer-session-changed"));setMsg("Welcome to VALE BEAUTY ✨");setTimeout(()=>router.push("/services"),450);
   }catch(e){setMsg(e.message)}finally{setBusy(false)}
  }
- const canLookup=/^\\S+@\\S+\\.\\S+$/.test(email.trim())||phone.replace(/\\D/g,"").length>=7;
+ const canLookup=/^\S+@\S+\.\S+$/.test(email.trim())||phone.replace(/\D/g,"").length>=7;
  return <div className="bookingbox" style={{maxWidth:620,marginTop:28}}><form className="form" onSubmit={submit}>
   <label>Email<input required type="email" value={email} onChange={e=>{setEmail(e.target.value);setName("");setSelected(null);setMsg("");try{const raw=localStorage.getItem(KEY);if(raw&&JSON.parse(raw)?.email?.toLowerCase()!==e.target.value.trim().toLowerCase())localStorage.removeItem(KEY)}catch{}}} autoComplete="email" placeholder="you@example.com"/></label>
   <label>Phone Number<input required type="tel" value={phone} onChange={e=>{setPhone(e.target.value);setName("");setSelected(null);setMsg("")}} autoComplete="tel" placeholder="(519) 555-0123"/></label>
