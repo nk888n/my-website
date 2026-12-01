@@ -28,7 +28,7 @@ export default function RegisterClient({invite=null}){
   if(phone.replace(/\D/g,"").length<7)return setMsg("Please enter a valid phone number.");
   setBusy(true);setMsg("");
   try{
-   const r=await fetch("/api/register",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,email,phone})}),j=await r.json();
+   const r=await fetch("/api/register",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,email,phone,createNew:newUser})}),j=await r.json();
    if(!r.ok)throw Error(j.error||"Registration failed.");
    localStorage.setItem(KEY,JSON.stringify({id:j.customer.id,name:j.customer.name,email:j.customer.email,phone:j.customer.phone||phone}));
    window.dispatchEvent(new Event("vale-customer-session-changed"));setMsg("Welcome to VALE BEAUTY ✨");setTimeout(()=>router.push("/services"),450);
