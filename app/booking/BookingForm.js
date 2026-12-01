@@ -3,7 +3,7 @@ import {useEffect,useMemo,useState} from "react";
 import {facialTreatments,bodyTreatments,facialAddons,eyebrow} from "../../lib/services";
 import {Calendar,TimeSlots,localIsoDate} from "../components/AppointmentPicker";
 function da(d,p){if(!d)return 0;return Math.min(p,Math.max(0,d.kind==="percent"?p*Number(d.value)/100:Number(d.value)))}
-function validNaPhone(value){const raw=String(value||"").trim();if(!/^\+?[0-9\s().-]+$/.test(raw))return false;const d=raw.replace(/\\D/g,""),n=d.length===11&&d[0]==="1"?d.slice(1):d;if(n.length!==10)return false;const area=n.slice(0,3),exchange=n.slice(3,6);return /^[2-9]\\d{2}$/.test(area)&&area.slice(1)!=="11"&&/^[2-9]\\d{2}$/.test(exchange)&&exchange.slice(1)!=="11";}
+function validNaPhone(value){const raw=String(value||"").trim();if(!/^\+?[0-9\s().-]+$/.test(raw))return false;const d=raw.replace(/\D/g,""),n=d.length===11&&d[0]==="1"?d.slice(1):d;if(n.length!==10)return false;const area=n.slice(0,3),exchange=n.slice(3,6);return /^[2-9]\d{2}$/.test(area)&&area.slice(1)!=="11"&&/^[2-9]\d{2}$/.test(exchange)&&exchange.slice(1)!=="11";}
 function money(v){return `$${Number(v||0).toFixed(2)}`}
 function validDiscount(d,now=Date.now()){
  const start=d?.starts_at?Date.parse(d.starts_at):NaN,end=d?.expires_at?Date.parse(d.expires_at):NaN;
