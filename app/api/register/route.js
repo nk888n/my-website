@@ -5,13 +5,13 @@ import {business} from "../../../lib/services";
 const db=()=>createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}});
 async function audit(c,action,entity_type,entity_id,email,details={}){const {error}=await c.from("admin_audit_log").insert({action,entity_type,entity_id:String(entity_id||""),email:email||null,details});if(error)console.error("REGISTER AUDIT FAILED",error)}
 const clean=v=>String(v||"").trim();
-const digits=v=>clean(v).replace(/\\D/g,"");
-const siteUrl=()=>String(process.env.NEXT_PUBLIC_SITE_URL||"http://localhost:3000").replace(/\\/+$/g,"");
+const digits=v=>clean(v).replace(/\D/g,"");
+const siteUrl=()=>String(process.env.NEXT_PUBLIC_SITE_URL||"http://localhost:3000").replace(/\/+$/g,"");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export async function POST(req){
  try{
   const b=await req.json(),name=clean(b.name),email=clean(b.email).toLowerCase(),phone=clean(b.phone),customerId=clean(b.customerId);
-  if(name.length<2||!/^\\S+@\\S+\\.\\S+$/.test(email))return NextResponse.json({error:"Please enter your full name and a valid email."},{status:400});
+  if(name.length<2||!/^\S+@\S+\.\S+$/.test(email))return NextResponse.json({error:"Please enter your full name and a valid email."},{status:400});
   if(!customerId&&digits(phone).length<7)return NextResponse.json({error:"Please enter a valid phone number."},{status:400});
   const c=db();
   if(customerId){
