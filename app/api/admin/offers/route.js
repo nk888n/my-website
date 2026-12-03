@@ -16,6 +16,13 @@ function prepare(body){
   const addonIds=Array.isArray(body.addons)?[...new Set(body.addons.map(String))]:[];
   if(addonIds.some(id=>!allowedAddons.has(id)))throw new Error("Choose valid package add-ons.");
   const addons=addonIds.map(id=>{const a=allowedAddons.get(id);if(!serviceCategories.has(a.category))throw new Error("Facial add-ons require a facial service, and body add-ons require a body service.");return{id:a.id,name:a.name,category:a.category,price:Number(a.price||0)}});
+  const freeExtras=Array.isArray(body.free_extras)?body.free_extras.map(x=>String(x||"").trim()).filter(Boolean).slice(0,20):[];
+  const choiceGroups=Array.isArray(body.choice_groups)?body.choice_groups.map((g,i)=>{
+    const options=Array.isArray(g?.options)?g.options.map(o=>({id:String(o?.id||"").trim(),label:String(o?.label||"").trim(),service_id:o?.service_id?String(o.service_id):null})).filter(o=>o.id&&o.label):[];
+    if(!String(g?.title||"").trim()||options.length<2)throw new Error("Each choice group needs a title and at least two options.");
+    if(options.some(o=>o.service_id&&!allowed.has(o.service_id)))throw new Error("A package choice contains an invalid service.");
+    return {id:String(g.id||`choice-${i+1}`),title:String(g.title).trim(),required:g.required!==false,options};
+  }):[];
   const original=services.reduce((n,s)=>n+s.price,0)+addons.reduce((n,a)=>n+a.price,0),duration=services.reduce((n,s)=>n+s.duration,0);
   const originalPrice=Number(body.original_price??original),offerPrice=Number(body.offer_price);
   if(!Number.isFinite(offerPrice)||offerPrice<0||offerPrice>originalPrice)throw new Error("Offer price must be between $0 and the original price.");
@@ -23,7 +30,7 @@ function prepare(body){
   if(!Number.isFinite(startsAt.getTime())||!Number.isFinite(endsAt.getTime())||endsAt<=startsAt)throw new Error("Choose a valid start and end date/time.");
   const duplicateCategories=["facial","body","eyebrow"].filter(k=>services.filter(s=>s.category===k).length>1);
   if(duplicateCategories.length&&!body.duplicate_confirmed)throw new Error("This package contains more than one service of the same type. Confirm the warning to continue.");
-  return {title:String(body.title||"").trim(),short_description:String(body.short_description||"").trim(),nav_label:String(body.nav_label||"Offers").trim()||"Offers",services,addons,original_price:originalPrice,offer_price:offerPrice,total_duration_minutes:duration,popup_image_url:body.popup_image_url||null,detail_image_url:body.detail_image_url||null,starts_at:startsAt.toISOString(),ends_at:endsAt.toISOString(),homepage_order:Math.max(1,Math.floor(Number(body.homepage_order)||1)),show_homepage:body.show_homepage!==false,show_offers_page:body.show_offers_page!==false,is_active:body.is_active===true,updated_at:new Date().toISOString()};
+  return {title:String(body.title||"").trim(),free_extras:freeExtras,choice_groups:choiceGroups,short_description:String(body.short_description||"").trim(),nav_label:String(body.nav_label||"Offers").trim()||"Offers",services,addons,original_price:originalPrice,offer_price:offerPrice,total_duration_minutes:duration,popup_image_url:body.popup_image_url||null,detail_image_url:body.detail_image_url||null,starts_at:startsAt.toISOString(),ends_at:endsAt.toISOString(),homepage_order:Math.max(1,Math.floor(Number(body.homepage_order)||1)),show_homepage:body.show_homepage!==false,show_offers_page:body.show_offers_page!==false,is_active:body.is_active===true,updated_at:new Date().toISOString()};
 }
 export async function GET(req){
  if(!authorized(req))return NextResponse.json({error:"Access denied"},{status:403});
