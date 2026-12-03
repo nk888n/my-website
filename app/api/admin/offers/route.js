@@ -16,7 +16,7 @@ function prepare(body){
   const addonIds=Array.isArray(body.addons)?[...new Set(body.addons.map(String))]:[];
   if(addonIds.some(id=>!allowedAddons.has(id)))throw new Error("Choose valid package add-ons.");
   const addons=addonIds.map(id=>{const a=allowedAddons.get(id);if(!serviceCategories.has(a.category))throw new Error("Facial add-ons require a facial service, and body add-ons require a body service.");return{id:a.id,name:a.name,category:a.category,price:Number(a.price||0)}});
-  const freeExtras=Array.isArray(body.free_extras)?body.free_extras.map(x=>String(x||"").trim()).filter(Boolean).slice(0,20):[];
+  const freeExtras=Array.isArray(body.free_extras)?body.free_extras.map(x=>String(x||"").trim()).filter(Boolean):[];
   const choiceGroups=Array.isArray(body.choice_groups)?body.choice_groups.map((g,i)=>{
     const options=Array.isArray(g?.options)?g.options.map(o=>({id:String(o?.id||"").trim(),label:String(o?.label||"").trim(),service_id:o?.service_id?String(o.service_id):null})).filter(o=>o.id&&o.label):[];
     if(!String(g?.title||"").trim()||options.length<2)throw new Error("Each choice group needs a title and at least two options.");
