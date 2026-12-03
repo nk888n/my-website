@@ -21,7 +21,7 @@ function prepare(body){
     const options=Array.isArray(g?.options)?g.options.map(o=>({id:String(o?.id||"").trim(),label:String(o?.label||"").trim(),service_id:o?.service_id?String(o.service_id):null})).filter(o=>o.id&&o.label):[];
     if(!String(g?.title||"").trim()||options.length<2)throw new Error("Each choice group needs a title and at least two options.");
     if(options.some(o=>o.service_id&&!allowed.has(o.service_id)))throw new Error("A package choice contains an invalid service.");
-    return {id:String(g.id||`choice-${i+1}`),title:String(g.title).trim(),required:g.required!==false,options};
+    const minSelect=Number.isInteger(Number(g.min_select))?Number(g.min_select):1,maxSelect=Number.isInteger(Number(g.max_select))?Number(g.max_select):1;if(minSelect<0||maxSelect<1||minSelect>maxSelect||maxSelect>options.length)throw new Error("Choice limits must be valid and cannot exceed the number of options.");if(new Set(options.map(o=>o.id)).size!==options.length)throw new Error("Each choice option must have a unique ID.");return {id:String(g.id||`choice-${i+1}`),title:String(g.title).trim(),min_select:minSelect,max_select:maxSelect,required:minSelect>0,options};
   }):[];
   const original=services.reduce((n,s)=>n+s.price,0)+addons.reduce((n,a)=>n+a.price,0),duration=services.reduce((n,s)=>n+s.duration,0);
   const originalPrice=Number(body.original_price??original),offerPrice=Number(body.offer_price);
