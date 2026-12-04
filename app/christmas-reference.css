@@ -286,3 +286,24 @@ body{background:var(--holiday-ivory)!important}
 @media(prefers-reduced-motion:reduce){
   .holidayHeroPortrait,.holidayPhotoCorner img{transition:none!important}
 }
+
+
+/* Screenshot refinement: soften the circular portrait edge and calm the hero framing */
+.holidayPineGarland{height:clamp(54px,5.6vw,72px)!important}
+.holidayPineGarland img{object-position:center 42%!important;filter:saturate(1.08) contrast(1.02) brightness(.88)!important}
+.holidayHeroSide{display:none!important}
+.holidayHero > img.holidayHeroPortrait{
+  max-width:62%!important;right:clamp(-8px,1.5vw,24px)!important;
+  -webkit-mask-image:radial-gradient(ellipse at 52% 52%,#000 0%,#000 31%,rgba(0,0,0,.92) 37%,rgba(0,0,0,.58) 42%,transparent 47%);
+  mask-image:radial-gradient(ellipse at 52% 52%,#000 0%,#000 31%,rgba(0,0,0,.92) 37%,rgba(0,0,0,.58) 42%,transparent 47%);
+}
+.holidayHero h1{font-size:clamp(52px,5.7vw,76px)!important;line-height:1.02!important}
+@media(max-width:700px){
+  .holidayPineGarland{height:48px!important}
+  .holidayHeroSide{display:none!important}
+  .holidayHero > img.holidayHeroPortrait{
+    height:72%!important;max-width:84%!important;right:-30px!important;
+    -webkit-mask-image:radial-gradient(ellipse at 52% 52%,#000 0%,#000 31%,rgba(0,0,0,.9) 37%,rgba(0,0,0,.48) 42%,transparent 47%);
+    mask-image:radial-gradient(ellipse at 52% 52%,#000 0%,#000 31%,rgba(0,0,0,.9) 37%,rgba(0,0,0,.48) 42%,transparent 47%);
+  }
+}
