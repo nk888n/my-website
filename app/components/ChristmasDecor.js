@@ -2,11 +2,11 @@
 
 const holidayPhotos = {
   garland: "https://images.unsplash.com/photo-1765465428075-9c827adcfdc4?auto=format&fit=crop&w=1800&q=82",
-  wreath: "https://images.unsplash.com/photo-1638951052418-31f7cd66e256?auto=format&fit=crop&w=1000&q=82",
-  lantern: "https://images.unsplash.com/photo-1793562924476-fd5e52d5b8d6?auto=format&fit=crop&w=1000&q=82",
+  wreath: "https://images.pexels.com/photos/10447479/pexels-photo-10447479.jpeg?auto=compress&cs=tinysrgb&w=1200",
+  lantern: "https://images.pexels.com/photos/9665338/pexels-photo-9665338.jpeg?auto=compress&cs=tinysrgb&w=1200",
   ornaments: "https://images.unsplash.com/photo-1763267336186-ab34a207a499?auto=format&fit=crop&w=1000&q=82",
-  tree: "https://images.pexels.com/photos/19536435/pexels-photo-19536435/free-photo-of-christmas-tree-and-wreath.jpeg?auto=compress&cs=tinysrgb&w=1400",
-  gifts: "https://images.unsplash.com/photo-1767458478228-df9bc777e10b?auto=format&fit=crop&w=1000&q=82"
+  tree: "https://images.pexels.com/photos/14934358/pexels-photo-14934358.jpeg?auto=compress&cs=tinysrgb&w=1200",
+  gifts: "https://images.pexels.com/photos/10447479/pexels-photo-10447479.jpeg?auto=compress&cs=tinysrgb&w=1200"
 };
 
 export function PineGarland({ className = "" }) {
