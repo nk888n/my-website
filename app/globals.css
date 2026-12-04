@@ -863,3 +863,75 @@
 .womenOnlyCheck span{display:grid;gap:4px}
 .womenOnlyCheck strong{font-size:10px;letter-spacing:.16em;color:#79434b}
 .womenOnlyCheck small{font-size:12px;line-height:1.5;color:#76665f}
+
+/* VALE BEAUTY — Christmas editorial homepage */
+.holidayHome{--holiday-cream:#fff8ed;--holiday-red:#8f1820;--holiday-green:#294d3b;--holiday-gold:#c4a16a;position:relative;background:var(--holiday-cream);color:#382820;isolation:isolate}
+.holidayHome:before,.holidayHome:after{content:"❄  ✧  ❄";position:absolute;z-index:-1;color:rgba(190,156,112,.22);font-size:24px;letter-spacing:22px;pointer-events:none}
+.holidayHome:before{top:760px;left:-18px;writing-mode:vertical-rl}
+.holidayHome:after{top:1120px;right:-18px;writing-mode:vertical-rl}
+.holidayNav{position:relative;padding:20px 0;background:linear-gradient(180deg,#fffaf2,#f8eee0);border-bottom:1px solid rgba(174,139,91,.35)}
+.holidayBrand{position:relative;color:#382820;font-size:clamp(19px,2.2vw,27px);letter-spacing:.11em}
+.santaHat{display:inline-block;font-family:Arial,sans-serif;font-size:23px;letter-spacing:0;margin-right:7px;transform:rotate(-15deg)}
+.holidayNav .navlinks{align-items:center;color:#4c3b30}
+.holidayNav .navlinks a{transition:color .2s}
+.holidayNav .navlinks a:hover{color:var(--holiday-red)}
+.holidayNav .offersNavLink{background:var(--holiday-red);color:#fff!important;padding:12px 17px;border-radius:3px;box-shadow:0 5px 14px rgba(91,19,23,.16)}
+.holidayHeroWrap{position:relative;padding-top:0}
+.holidayGarland{height:18px;position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-around;align-items:flex-start;color:#d3b274;font-size:17px;pointer-events:none;text-shadow:0 0 9px #e8d09d}
+.holidayGarland:before{content:"";position:absolute;top:0;left:0;right:0;height:9px;border-top:2px solid rgba(54,77,49,.7);border-radius:0 0 50% 50%}
+.holidayHero{margin:0 0 22px;min-height:590px;border:1px solid rgba(192,157,104,.5);box-shadow:0 15px 35px rgba(67,42,28,.12)}
+.holidayHero img{height:590px;filter:saturate(.82) sepia(.08)}
+.holidayHero:after{background:linear-gradient(90deg,rgba(29,23,19,.68),rgba(35,24,20,.24) 54%,rgba(30,20,17,.06)),linear-gradient(0deg,rgba(25,17,15,.42),transparent 45%)}
+.holidayHero:hover img,.holidayHero.active img{filter:saturate(.82) sepia(.08) brightness(.85);transform:scale(1.015)}
+.holidayHero .hero-content{bottom:10%;max-width:570px}
+.holidayHero .hero h1{font-size:clamp(56px,7.5vw,90px);text-shadow:0 3px 22px rgba(0,0,0,.24)}
+.holidayHeroBtn{background:rgba(88,22,24,.72);border:1px solid #d6b779;border-radius:3px;color:#fff;transition:.2s}
+.holidayHeroBtn:hover{background:var(--holiday-red);transform:translateY(-2px)}
+.holidayHeroStamp{position:absolute;z-index:3;right:5%;bottom:8%;width:142px;height:142px;border:1px solid rgba(236,211,165,.8);border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;background:rgba(42,61,43,.7);box-shadow:0 5px 25px rgba(0,0,0,.22);transform:rotate(8deg)}
+.holidayHeroStamp span{font-size:8px;letter-spacing:.35em;color:#e6c98f}
+.holidayHeroStamp strong{font:500 20px Fraunces,Georgia,serif;line-height:1.05;letter-spacing:.08em}
+.holidayHeroStamp i{font-style:normal;color:#e6c98f;margin-top:4px}
+.holidayHeroSnow{position:absolute;z-index:3;right:28%;top:12%;color:#fff4df;font-size:42px;text-shadow:0 0 22px rgba(255,255,255,.7);pointer-events:none}
+.holidayIntro{position:relative;margin:0 0 8px;padding:68px 8% 55px;background:linear-gradient(180deg,#fff9ef,#fbf1e4);border-top:1px solid rgba(190,157,108,.3);border-bottom:1px solid rgba(190,157,108,.3)}
+.holidaySnow{font-size:19px;color:#c8a56d;letter-spacing:.8em;margin-bottom:15px}
+.holidayIntro .gold,.holidayTreatments .label{color:#a17b49}
+.holidayIntro h2{color:#5d2025}
+.holidayIntro p{color:#6d5b4f}
+.holidayOrn{position:relative;width:180px;height:18px;background:none;margin:17px auto 22px}
+.holidayOrn:before,.holidayOrn:after{content:"";position:absolute;top:9px;width:58px;height:1px;background:#c5a16b}
+.holidayOrn:before{left:0}.holidayOrn:after{right:0}
+.holidayOrn span{font-size:23px;line-height:18px}
+.holidayTreatments{position:relative;padding:58px 2% 70px;background:#fff8ed}
+.holidaySectionTitle{text-align:center;font-size:clamp(38px,5vw,58px);color:#5d2025;margin:8px 0 26px}
+.holidaySectionTitle span{font-family:Georgia,serif;color:#b48b52;font-size:.7em}
+.holidayCard{border:1px solid rgba(188,153,105,.42);border-radius:5px;background:#fffdf8;box-shadow:0 8px 22px rgba(75,47,29,.08)}
+.holidayCard .cardimg{height:310px}
+.holidayCard .cardimg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(29,20,15,.62),transparent 62%);pointer-events:none}
+.holidayCard .cardname{z-index:1;font-size:25px;left:20px;right:20px}
+.cardSprig{position:absolute;z-index:2;top:12px;right:14px;color:#f7e5bd;font-size:22px;text-shadow:0 1px 10px #34231b}
+.holidayCard .cardbody{padding:17px 20px;color:#7b6858}
+.holidayCard .price{color:var(--holiday-red)}
+.holidayCta{text-align:center;margin-top:36px}
+.holidayViewBtn{background:var(--holiday-red);border-radius:30px;padding:15px 31px;letter-spacing:.15em;box-shadow:0 8px 20px rgba(111,23,28,.2)}
+.holidayViewBtn:hover{background:#6f141b}
+.holidayBottom{text-align:center;padding:18px 8px 28px;color:#b18d5d;letter-spacing:.2em;font-size:10px;background:#fff8ed}
+@media(max-width:700px){
+ .holidayNav{padding:15px 0;align-items:flex-start;gap:10px}
+ .holidayBrand{font-size:16px;letter-spacing:.06em}
+ .santaHat{font-size:18px;margin-right:3px}
+ .holidayNav .navlinks{gap:0;font-size:9px}
+ .holidayNav .navlinks a{padding:8px 5px}
+ .holidayNav .offersNavLink{padding:9px 8px}
+ .holidayHero{min-height:540px}
+ .holidayHero img{height:540px}
+ .holidayHero .hero-content{left:22px;right:20px;bottom:8%}
+ .holidayHero .hero h1{font-size:54px}
+ .holidayHeroStamp{width:95px;height:95px;right:15px;bottom:17px}
+ .holidayHeroStamp strong{font-size:14px}
+ .holidayHeroStamp span{font-size:7px}
+ .holidayHeroSnow{right:12%;top:9%;font-size:28px}
+ .holidayIntro{padding:48px 22px 42px}
+ .holidayTreatments{padding:42px 0 48px}
+ .holidayCard .cardimg{height:280px}
+ .holidaySectionTitle{font-size:38px}
+}
