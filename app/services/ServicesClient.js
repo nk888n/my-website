@@ -21,7 +21,7 @@ function VipOfferCard({offer}) {
   const included=(offer.services||[]).map(s=>s.name).filter(Boolean);
   return <a className="vipOfferCard" href="/offers" aria-label="View the VIP Deep Cleansing and Back Massage offer">
     <span className="vipOfferImage">{image?<img src={image} alt="VIP Deep Cleansing and Back Massage offer"/>:null}<span className="vipOfferImageShade"/></span>
-    <span className="vipOfferContent"><span className="vipOfferFlag">✦ VIP LIMITED-TIME OFFER ✦</span><strong className="vipOfferTitle">{included.length?included.join(" + "):"Deep Cleansing + Back Massage"}</strong><span className="vipOfferDuration">{Number(offer.total_duration_minutes)||90} MINUTES OF CARE</span><span className="vipOfferPrice"><del>CA${Number(offer.original_price||140).toFixed(2)}</del><b>CA${Number(offer.offer_price||80).toFixed(2)}</b></span><span className="vipOfferAction">DISCOVER VIP OFFER ↗</span></span><span className="vipOfferShimmer"/>
+    <span className="vipOfferContent"><span className="vipOfferFlag">✦ VIP LIMITED-TIME OFFER ✦</span><strong className="vipOfferTitle">{included.length?included.join(" + "):"Deep Cleansing + Back Massage"}</strong><span className="vipOfferDuration">{Number(offer.total_duration_minutes)||90} MINUTES OF CARE</span><span className="vipOfferPrice"><del>${Number(offer.original_price||140).toFixed(2)}</del><b>${Number(offer.offer_price||80).toFixed(2)}</b></span><span className="vipOfferAction">DISCOVER VIP OFFER ↗</span></span><span className="vipOfferShimmer"/>
   </a>;
 }
 
@@ -39,10 +39,10 @@ function Card({s,onSelect,selected,onRemove,discount,reward}){
         <div className="row">
           <span className="price">
             {free ? (
-              <><del>CA${s.price.toFixed(2)}</del> <strong>FREE</strong></>
+              <><del>${s.price.toFixed(2)}</del> <strong>FREE</strong></>
             ) : (discount || winnerOff>0) ? (
-              <><del>CA${s.price.toFixed(2)}</del> <strong>CA${newPrice.toFixed(2)}</strong></>
-            ) : "CA$" + s.price.toFixed(2) }
+              <><del>${s.price.toFixed(2)}</del> <strong>${newPrice.toFixed(2)}</strong></>
+            ) : "$" + s.price.toFixed(2) }
           </span>
           <span>{s.duration} min</span>
         </div>
@@ -263,7 +263,7 @@ export default function ServicesClient({sections,initialSelection}){
               return (
                 <div className="selectionItem" key={s.id}>
                   <span>
-                    {s.name} — {free ? <><del>CA${s.price.toFixed(2)}</del> <strong>FREE</strong></> : (d||winnerOff>0) ? <><del>CA${s.price.toFixed(2)}</del> <strong>CA${(s.price-da).toFixed(2)}</strong></> : "CA$" + s.price.toFixed(2)} · {s.duration} min
+                    {s.name} — {free ? <><del>${s.price.toFixed(2)}</del> <strong>FREE</strong></> : (d||winnerOff>0) ? <><del>${s.price.toFixed(2)}</del> <strong>${(s.price-da).toFixed(2)}</strong></> : "$" + s.price.toFixed(2)} · {s.duration} min
                   </span>
                   <button type="button" className="textRemove" onClick={()=>remove(s)}>Remove</button>
                 </div>
@@ -274,7 +274,7 @@ export default function ServicesClient({sections,initialSelection}){
 
         <div className="row summaryRow">
           <span>Appointment duration: {selected.reduce((a,s)=>a+s.duration,0)} min</span>
-          <strong>{discountTotal>0?<><del>${regular.toFixed(2)}</del> ${total.toFixed(2)}</>:"Total: CA$" + total.toFixed(2)}</strong>
+          <strong>{discountTotal>0?<><del>${regular.toFixed(2)}</del> ${total.toFixed(2)}</>:"Total: $" + total.toFixed(2)}</strong>
         </div>
 
         <Link
