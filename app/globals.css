@@ -884,7 +884,7 @@
 .holidayHero:after{background:linear-gradient(90deg,rgba(29,23,19,.68),rgba(35,24,20,.24) 54%,rgba(30,20,17,.06)),linear-gradient(0deg,rgba(25,17,15,.42),transparent 45%)}
 .holidayHero:hover img,.holidayHero.active img{filter:saturate(.82) sepia(.08) brightness(.85);transform:scale(1.015)}
 .holidayHero .hero-content{bottom:10%;max-width:570px}
-.holidayHero .hero h1{font-size:clamp(56px,7.5vw,90px);text-shadow:0 3px 22px rgba(0,0,0,.24)}
+.holidayHero h1{font-size:clamp(56px,7.5vw,90px);text-shadow:0 3px 22px rgba(0,0,0,.24)}
 .holidayHeroBtn{background:rgba(88,22,24,.72);border:1px solid #d6b779;border-radius:3px;color:#fff;transition:.2s}
 .holidayHeroBtn:hover{background:var(--holiday-red);transform:translateY(-2px)}
 .holidayHeroStamp{position:absolute;z-index:3;right:5%;bottom:8%;width:142px;height:142px;border:1px solid rgba(236,211,165,.8);border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;background:rgba(42,61,43,.7);box-shadow:0 5px 25px rgba(0,0,0,.22);transform:rotate(8deg)}
