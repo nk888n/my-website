@@ -1,0 +1,196 @@
+/* VALE BEAUTY — photographic Christmas refinement based on the supplied reference.
+   Loaded after the legacy seasonal stylesheet so these rules replace its conflicting drafts. */
+:root {
+  --vb-ivory: #fff5e8;
+  --vb-champagne: #d9bd87;
+  --vb-burgundy: #861923;
+  --vb-forest: #244431;
+  --vb-ink: #3d2921;
+}
+
+/* Keep the existing brand and navigation; let the Christmas photography frame it. */
+.holidayHome { width:100%!important; max-width:none!important; margin:0!important; overflow:hidden!important; background:var(--vb-ivory)!important; }
+.holidayNav { min-height:76px!important; padding:12px clamp(18px,6vw,82px)!important; background:linear-gradient(180deg,#fffaf2,#f7ead8)!important; border-bottom:1px solid rgba(174,139,91,.45)!important; box-shadow:0 5px 22px rgba(69,42,30,.08)!important; }
+.holidayBrand { color:#4b3027!important; letter-spacing:.12em!important; }
+.holidayNav .navlinks { color:#4c352b!important; }
+.holidayNav .offersNavLink { background:linear-gradient(110deg,#74151d,#9b2029)!important; border:1px solid var(--vb-champagne)!important; border-radius:28px!important; color:#fff!important; }
+
+/* Hero: bright warm studio atmosphere, larger portrait, balanced with the copy. */
+.holidayHeroWrap { margin:0!important; padding:0!important; overflow:hidden!important; isolation:isolate!important; }
+.holidayPineGarland { height:clamp(54px,6vw,82px)!important; top:0!important; z-index:8!important; }
+.holidayPineGarland img { object-position:center 43%!important; filter:saturate(1.12) contrast(1.02) brightness(1.04)!important; }
+.holidayHero {
+  height:clamp(420px,58vw,690px)!important;
+  min-height:clamp(420px,58vw,690px)!important;
+  margin:0!important; border:0!important; border-bottom:4px solid var(--vb-champagne)!important;
+  border-radius:0!important; outline:0!important;
+  background-color:#9b7653!important;
+  background-image:
+    linear-gradient(90deg,rgba(56,35,23,.26) 0%,rgba(56,35,23,.12) 42%,rgba(56,35,23,.015) 76%),
+    url("https://images.pexels.com/photos/19536435/pexels-photo-19536435/free-photo-of-christmas-tree-and-wreath.jpeg?auto=compress&cs=tinysrgb&w=2200")!important;
+  background-size:cover!important; background-position:center 43%!important;
+  box-shadow:0 14px 34px rgba(54,35,23,.13)!important;
+}
+.holidayHero:after {
+  background:linear-gradient(90deg,rgba(43,27,18,.35) 0%,rgba(43,27,18,.15) 39%,rgba(43,27,18,0) 73%),
+    linear-gradient(0deg,rgba(43,27,18,.12),transparent 42%)!important;
+}
+.holidayHero > img.holidayHeroPortrait {
+  display:block!important; position:absolute!important; z-index:3!important;
+  top:auto!important; bottom:0!important; right:clamp(12px,7vw,105px)!important;
+  width:auto!important; height:100%!important; max-height:100%!important; max-width:76%!important;
+  object-fit:contain!important; object-position:center bottom!important;
+  filter:drop-shadow(0 10px 22px rgba(37,22,14,.16))!important;
+  transform:none!important; -webkit-mask-image:none!important; mask-image:none!important;
+}
+.holidayHero .hero-content {
+  z-index:9!important; left:clamp(28px,7.5vw,105px)!important; right:auto!important;
+  bottom:clamp(48px,10%,105px)!important; max-width:min(510px,48%)!important;
+  color:#fffaf0!important;
+}
+.holidayHero .gold { color:#f1d69c!important; letter-spacing:.2em!important; }
+.holidayHero h1 { font-size:clamp(48px,6.5vw,86px)!important; line-height:.98!important; margin:17px 0!important; text-shadow:0 2px 18px rgba(34,19,12,.22)!important; }
+.holidayHero p { color:#fffaf1!important; max-width:440px!important; font-size:clamp(13px,1.35vw,17px)!important; line-height:1.5!important; }
+.holidayHeroBtn { background:linear-gradient(110deg,#79151e,#a51f29)!important; border:1px solid #e1c58d!important; border-radius:28px!important; box-shadow:0 7px 18px rgba(47,17,15,.18)!important; }
+
+/* Real photo corners: remove every circular/elliptical crop and let the photos fade into the paper. */
+.holidayHeroSide { display:block!important; top:0!important; width:clamp(120px,17vw,220px)!important; height:clamp(150px,22vw,280px)!important; z-index:7!important; filter:drop-shadow(0 8px 14px rgba(35,20,12,.16))!important; }
+.holidayHeroSideLeft { left:-16px!important; }
+.holidayHeroSideRight { right:-16px!important; }
+.holidayHeroSide .holidayPhotoCorner,
+.holidayIntroCorner,
+.holidayTreatmentCorner {
+  display:block!important; overflow:hidden!important; border-radius:0!important;
+  clip-path:none!important; -webkit-clip-path:none!important;
+}
+.holidayHeroSide .holidayPhotoCorner {
+  -webkit-mask-image:linear-gradient(135deg,#000 0%,#000 48%,rgba(0,0,0,.82) 65%,transparent 100%)!important;
+  mask-image:linear-gradient(135deg,#000 0%,#000 48%,rgba(0,0,0,.82) 65%,transparent 100%)!important;
+}
+.holidayHeroSideRight .holidayPhotoCorner {
+  -webkit-mask-image:linear-gradient(225deg,#000 0%,#000 48%,rgba(0,0,0,.82) 65%,transparent 100%)!important;
+  mask-image:linear-gradient(225deg,#000 0%,#000 48%,rgba(0,0,0,.82) 65%,transparent 100%)!important;
+}
+.holidayPhotoCorner img { width:100%!important; height:100%!important; object-fit:cover!important; filter:saturate(1.12) contrast(1.04)!important; }
+
+/* Vale Experience: fuller editorial composition with real wreath and lantern photography. */
+.holidayIntro {
+  position:relative!important; isolation:isolate!important; overflow:hidden!important;
+  min-height:285px!important; height:auto!important;
+  padding:clamp(54px,6.4vw,78px) clamp(24px,10vw,145px)!important;
+  background:linear-gradient(180deg,#fff4e6 0%,#fff9f1 55%,#f8eddf 100%)!important;
+  border:0!important; box-shadow:inset 0 12px 22px rgba(128,86,47,.04),inset 0 -12px 22px rgba(128,86,47,.04)!important;
+}
+.holidayIntroCorner {
+  position:absolute!important; z-index:0!important; top:0!important;
+  width:clamp(155px,21vw,265px)!important; height:clamp(175px,23vw,285px)!important;
+  opacity:1!important; filter:drop-shadow(0 8px 12px rgba(54,34,20,.16))!important;
+}
+.holidayIntroCornerLeft { left:-8px!important; -webkit-mask-image:linear-gradient(115deg,#000 0%,#000 55%,transparent 100%)!important; mask-image:linear-gradient(115deg,#000 0%,#000 55%,transparent 100%)!important; }
+.holidayIntroCornerRight { right:-8px!important; -webkit-mask-image:linear-gradient(245deg,#000 0%,#000 55%,transparent 100%)!important; mask-image:linear-gradient(245deg,#000 0%,#000 55%,transparent 100%)!important; }
+.holidayIntro > :not(.holidayPhotoCorner) { position:relative!important; z-index:1!important; }
+.holidayIntro .gold,.holidayTreatments .label { color:#a47c43!important; letter-spacing:.2em!important; }
+.holidayIntro h2 { color:#641e25!important; max-width:900px!important; font-size:clamp(34px,4.7vw,56px)!important; line-height:1.08!important; margin:12px auto 16px!important; }
+.holidayIntro p { color:#5f4c40!important; max-width:760px!important; font-size:clamp(14px,1.35vw,17px)!important; line-height:1.7!important; margin:0 auto!important; }
+.holidayOrn { width:54px!important; height:38px!important; border:0!important; border-radius:0!important; background:url("https://images.pexels.com/photos/10447479/pexels-photo-10447479.jpeg?auto=compress&cs=tinysrgb&w=400") center 48%/cover no-repeat!important; -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)!important; mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)!important; box-shadow:none!important; }
+
+/* Signature treatments: lush real greenery at the section edges and more considered service cards. */
+.holidayTreatments {
+  position:relative!important; isolation:isolate!important; overflow:hidden!important;
+  padding:clamp(46px,5.5vw,70px) clamp(18px,5vw,76px) 68px!important;
+  background:linear-gradient(180deg,#fff8ed 0%,#f8eddf 100%)!important;
+}
+.holidayTreatmentCorner {
+  position:absolute!important; z-index:0!important; top:0!important;
+  width:clamp(125px,16vw,205px)!important; height:clamp(150px,19vw,235px)!important;
+  opacity:1!important; filter:drop-shadow(0 8px 12px rgba(54,34,20,.15))!important;
+}
+.holidayTreatmentCornerLeft { left:-8px!important; -webkit-mask-image:linear-gradient(115deg,#000 0%,#000 53%,transparent 100%)!important; mask-image:linear-gradient(115deg,#000 0%,#000 53%,transparent 100%)!important; }
+.holidayTreatmentCornerRight { right:-8px!important; -webkit-mask-image:linear-gradient(245deg,#000 0%,#000 53%,transparent 100%)!important; mask-image:linear-gradient(245deg,#000 0%,#000 53%,transparent 100%)!important; }
+.holidayTreatments > :not(.holidayPhotoCorner) { position:relative!important; z-index:1!important; }
+.holidaySectionTitle { color:#641e25!important; font-size:clamp(36px,5vw,60px)!important; margin:10px 0 28px!important; }
+.holidayTreatments .grid { max-width:1260px!important; margin:0 auto!important; gap:clamp(14px,2vw,26px)!important; }
+.holidayCard {
+  position:relative!important; overflow:hidden!important; border:1px solid rgba(184,143,82,.82)!important;
+  border-radius:10px!important; background:#fffaf1!important;
+  box-shadow:0 13px 30px rgba(67,42,27,.15),inset 0 0 0 2px rgba(255,255,255,.55)!important;
+  transition:transform .3s ease,box-shadow .3s ease!important;
+}
+.holidayCard:before {
+  content:""!important; display:block!important; position:absolute!important; z-index:5!important;
+  top:0!important; left:0!important; width:100%!important; height:34px!important;
+  background:url("https://images.unsplash.com/photo-1765465428075-9c827adcfdc4?auto=format&fit=crop&w=900&q=82") center 30%/cover!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 50%,transparent 100%)!important;
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 50%,transparent 100%)!important;
+}
+.holidayCard:after {
+  content:""!important; position:absolute!important; z-index:5!important; top:0!important; right:0!important;
+  width:86px!important; height:88px!important; pointer-events:none!important;
+  background:url("https://images.pexels.com/photos/9665338/pexels-photo-9665338.jpeg?auto=compress&cs=tinysrgb&w=500") center/cover!important;
+  -webkit-mask-image:linear-gradient(225deg,#000 0%,rgba(0,0,0,.9) 42%,transparent 100%)!important;
+  mask-image:linear-gradient(225deg,#000 0%,rgba(0,0,0,.9) 42%,transparent 100%)!important;
+}
+.holidayCard:hover { transform:translateY(-5px)!important; box-shadow:0 19px 38px rgba(67,42,27,.2)!important; }
+.holidayCard .cardimg { height:clamp(210px,27vw,330px)!important; overflow:hidden!important; }
+.holidayCard .cardimg img { width:100%!important; height:100%!important; object-fit:cover!important; display:block!important; }
+.holidayCard .cardimg:after { background:linear-gradient(0deg,rgba(37,21,15,.72) 0%,rgba(37,21,15,.1) 50%,transparent 76%)!important; }
+.holidayCard .cardname { left:20px!important; right:18px!important; bottom:20px!important; color:#fff7e9!important; font-size:clamp(18px,2vw,26px)!important; text-shadow:0 2px 12px rgba(0,0,0,.55)!important; }
+.holidayCard .cardbody { background:linear-gradient(180deg,#fffdf8,#fbf1e5)!important; }
+.holidayCta { margin-top:36px!important; }
+.holidayViewBtn { background:linear-gradient(110deg,#79151e,#a51f29)!important; border:1px solid #d7b879!important; border-radius:32px!important; padding:15px 36px!important; color:#fff!important; box-shadow:0 8px 20px rgba(100,20,27,.2)!important; }
+
+/* Seasonal footer: carry the same real greenery and warm light through the page ending. */
+body:has(.holidayHome) .footer {
+  position:relative!important; overflow:hidden!important; margin-top:0!important;
+  color:#f5e5c7!important; border-top:2px solid var(--vb-champagne)!important;
+  background-image:linear-gradient(90deg,rgba(25,53,37,.96),rgba(39,62,43,.88),rgba(25,53,37,.96)),url("https://images.unsplash.com/photo-1765465428075-9c827adcfdc4?auto=format&fit=crop&w=1800&q=82")!important;
+  background-size:cover!important; background-position:center 48%!important;
+  box-shadow:inset 0 12px 25px rgba(0,0,0,.08)!important;
+}
+body:has(.holidayHome) .footer strong { color:#f5dfb0!important; letter-spacing:.13em!important; }
+body:has(.holidayHome) .footer a { color:#fff0d6!important; }
+body:has(.holidayHome) .holidayBottom {
+  position:relative!important; margin:0!important; padding:20px 12px 24px!important;
+  color:#f0d9a7!important; background:linear-gradient(90deg,#203e2d,#31543c,#203e2d)!important;
+  border-top:1px solid #d5b879!important; border-bottom:3px solid #861923!important;
+  letter-spacing:.24em!important;
+}
+
+/* Responsive: keep the reference composition intact on phones without hiding the portrait. */
+@media(max-width:700px) {
+  .holidayNav { min-height:62px!important; padding:9px 12px!important; }
+  .holidayBrand { font-size:14px!important; letter-spacing:.05em!important; }
+  .holidayNav .navlinks { gap:1px!important; font-size:8px!important; }
+  .holidayNav .navlinks a { padding:7px 4px!important; }
+  .holidayNav .offersNavLink { padding:8px 8px!important; }
+  .holidayHero { height:clamp(420px,112vw,560px)!important; min-height:clamp(420px,112vw,560px)!important; background-position:55% center!important; }
+  .holidayHero > img.holidayHeroPortrait { height:88%!important; max-width:78%!important; right:-10px!important; object-position:right bottom!important; }
+  .holidayHero .hero-content { left:20px!important; right:14px!important; bottom:32px!important; max-width:66%!important; }
+  .holidayHero h1 { font-size:clamp(39px,9vw,58px)!important; }
+  .holidayHero p { font-size:12px!important; max-width:265px!important; }
+  .holidayHeroSide { width:88px!important; height:110px!important; }
+  .holidayHeroSideLeft { left:-18px!important; }
+  .holidayHeroSideRight { right:-18px!important; }
+  .holidayIntro { min-height:285px!important; padding:50px 20px 42px!important; }
+  .holidayIntroCorner { width:110px!important; height:138px!important; }
+  .holidayIntroCornerLeft { left:-12px!important; }
+  .holidayIntroCornerRight { right:-12px!important; }
+  .holidayIntro h2 { font-size:clamp(30px,7.2vw,38px)!important; }
+  .holidayIntro p { max-width:90%!important; font-size:13px!important; }
+  .holidayTreatments { padding:42px 14px 48px!important; }
+  .holidayTreatmentCorner { width:76px!important; height:96px!important; }
+  .holidayTreatmentCornerLeft { left:-12px!important; }
+  .holidayTreatmentCornerRight { right:-12px!important; }
+  .holidaySectionTitle { font-size:34px!important; margin-bottom:22px!important; }
+  .holidayTreatments .grid { grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:9px!important; }
+  .holidayCard { border-radius:7px!important; }
+  .holidayCard:before { height:22px!important; }
+  .holidayCard:after { width:45px!important; height:54px!important; }
+  .holidayCard .cardimg { height:clamp(150px,28vw,220px)!important; }
+  .holidayCard .cardname { left:9px!important; right:7px!important; bottom:10px!important; font-size:clamp(12px,2.8vw,18px)!important; }
+  .holidayCard .cardbody { display:none!important; }
+  .holidayBottom:before,.holidayBottom:after { font-size:13px!important; letter-spacing:3px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .holidayCard,.holidayCard .cardimg img { transition:none!important; }
+}
