@@ -342,3 +342,30 @@ body{background:var(--holiday-ivory)!important}
   .holidayTreatmentCorner{width:68px!important;height:88px!important}
   .holidayTreatmentCornerLeft{left:-32px!important}.holidayTreatmentCornerRight{right:-32px!important}
 }
+
+
+/* Keep the photo decorations organic at the edges and restore compact editorial spacing */
+.holidayIntro{min-height:390px!important;height:auto!important;padding:58px 0 62px!important}
+.holidayIntroCorner{
+  width:205px!important;height:235px!important;top:4px!important;
+  clip-path:ellipse(49% 48% at 50% 50%)!important;
+  -webkit-clip-path:ellipse(49% 48% at 50% 50%)!important;
+}
+.holidayIntroCornerLeft{left:-82px!important}
+.holidayIntroCornerRight{right:-82px!important}
+.holidayTreatmentCorner{
+  width:166px!important;height:190px!important;top:8px!important;
+  clip-path:ellipse(49% 48% at 50% 50%)!important;
+  -webkit-clip-path:ellipse(49% 48% at 50% 50%)!important;
+}
+.holidayTreatmentCornerLeft{left:-68px!important}
+.holidayTreatmentCornerRight{right:-68px!important}
+.holidayIntro > :not(.holidayPhotoCorner){position:relative;z-index:1}
+.holidayTreatments > :not(.holidayPhotoCorner){position:relative;z-index:1}
+@media(max-width:700px){
+  .holidayIntro{min-height:340px!important;padding:50px 0 52px!important}
+  .holidayIntroCorner{width:120px!important;height:140px!important;top:8px!important}
+  .holidayIntroCornerLeft{left:-72px!important}.holidayIntroCornerRight{right:-72px!important}
+  .holidayTreatmentCorner{width:94px!important;height:110px!important}
+  .holidayTreatmentCornerLeft{left:-58px!important}.holidayTreatmentCornerRight{right:-58px!important}
+}
