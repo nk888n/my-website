@@ -1,8 +1,11 @@
 "use client";
 import Link from "next/link";
+import { PineGarland, ChristmasCorner } from "./ChristmasDecor";
 export default function HomeHeroWithAds(){
  return <section className="homeHeroOnly holidayHeroWrap" aria-label="VALE BEAUTY Christmas">
-  <div className="holidayGarland" aria-hidden="true"><span>✦</span><span>●</span><span>✧</span><span>●</span><span>✦</span><span>●</span><span>✧</span></div>
+  <PineGarland className="holidayPineGarland"/>
+  <div className="holidayHeroSide holidayHeroSideLeft"><ChristmasCorner/></div>
+  <div className="holidayHeroSide holidayHeroSideRight"><ChristmasCorner/></div>
   <div className="hero holidayHero">
    <img src="/services/hero.jpg" alt="VALE BEAUTY VK beauty studio"/>
    <div className="holidayHeroGlow" aria-hidden="true"></div>
