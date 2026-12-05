@@ -30,7 +30,7 @@ function prepare(body){
   if(!Number.isFinite(startsAt.getTime())||!Number.isFinite(endsAt.getTime())||endsAt<=startsAt)throw new Error("Choose a valid start and end date/time.");
   const duplicateCategories=["facial","body","eyebrow"].filter(k=>services.filter(s=>s.category===k).length>1);
   if(duplicateCategories.length&&!body.duplicate_confirmed)throw new Error("This package contains more than one service of the same type. Confirm the warning to continue.");
-  return {title:String(body.title||"").trim(),free_extras:freeExtras,choice_groups:choiceGroups,short_description:String(body.short_description||"").trim(),nav_label:String(body.nav_label||"Offers").trim()||"Offers",services,addons,original_price:originalPrice,offer_price:offerPrice,total_duration_minutes:duration,popup_image_url:body.popup_image_url||null,detail_image_url:body.detail_image_url||null,starts_at:startsAt.toISOString(),ends_at:endsAt.toISOString(),homepage_order:Math.max(1,Math.floor(Number(body.homepage_order)||1)),show_homepage:body.show_homepage===true,show_offers_page:body.show_offers_page!==false,is_active:body.is_active===true,updated_at:new Date().toISOString()};
+  return {title:String(body.title||"").trim(),occasion:String(body.occasion||"Special Offers").trim()||"Special Offers",free_extras:freeExtras,choice_groups:choiceGroups,short_description:String(body.short_description||"").trim(),nav_label:String(body.nav_label||"Offers").trim()||"Offers",services,addons,original_price:originalPrice,offer_price:offerPrice,total_duration_minutes:duration,popup_image_url:body.popup_image_url||null,detail_image_url:body.detail_image_url||null,starts_at:startsAt.toISOString(),ends_at:endsAt.toISOString(),homepage_order:Math.max(1,Math.floor(Number(body.homepage_order)||1)),show_homepage:body.show_homepage===true,show_offers_page:body.show_offers_page!==false,is_active:body.is_active===true,updated_at:new Date().toISOString()};
 }
 export async function GET(req){
  if(!authorized(req))return NextResponse.json({error:"Access denied"},{status:403});
@@ -47,7 +47,7 @@ export async function POST(req){
    if(error)throw error;return NextResponse.json({offer:data,message:data.is_active?"Offer activated.":"Offer deactivated."});
   }
   const value=prepare(body);
-  if(!value.title)return NextResponse.json({error:"Offer name is required."},{status:400});
+  if(!value.title)return NextResponse.json({error:"Offer Name is required."},{status:400});
   const query=body.id?db().from("beauty_offers").update(value).eq("id",body.id):db().from("beauty_offers").insert(value);
   const {data,error}=await query.select("*").single();if(error)throw error;
   return NextResponse.json({offer:data,message:"Offer saved."});
