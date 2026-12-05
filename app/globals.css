@@ -1154,3 +1154,12 @@
  .holidayTreatmentCornerRight{right:-22px}
 }
 @media(prefers-reduced-motion:reduce){.holidayHeroGlow{animation:none}}
+
+/* Offer identity and campaign are separate: occasion headings group related packages. */
+.offerOccasionSection{margin:0 0 58px}
+.offerOccasionHeading{text-align:center;margin:38px auto 28px;padding:24px 16px 20px;border-top:1px solid rgba(177,139,83,.42);border-bottom:1px solid rgba(177,139,83,.42)}
+.offerOccasionHeading .gold{color:#a47c43;letter-spacing:.2em;font-size:.72rem}
+.offerOccasionHeading h2{margin:10px 0 0;color:#68252b;font-family:Georgia,serif;font-size:clamp(30px,4vw,46px);font-weight:400}
+.offerOccasionSection .offersPublicGrid{margin-top:0}
+.offerEditorGrid>label select{display:block;width:100%;min-height:42px;margin-top:7px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface,#fff);color:var(--text);font:inherit}
+@media(max-width:700px){.offerOccasionHeading{margin:24px auto 18px;padding:18px 10px}.offerOccasionHeading h2{font-size:30px}}
