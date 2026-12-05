@@ -9,8 +9,11 @@ export default function OfferEditor({item,index,onChange,onRemove,pin}){
  const[lastAuto,setLastAuto]=useState("");
  const selected=allServices.filter(s=>(item.services||[]).includes(s.id));
  const addons=[...facialAddons,...bodyAddons].filter(a=>(item.addons||[]).includes(a.id));
- const duration=selected.reduce((n,s)=>n+Number(s.duration||0),0);
- const original=selected.reduce((n,s)=>n+Number(s.price||0),0)+addons.reduce((n,a)=>n+Number(a.price||0),0);
+ const serviceChoices=(item.choice_groups||[]).filter(g=>g.type==="service");
+ const choiceServices=serviceChoices.reduce((sum,g)=>sum+(g.options||[]).slice().sort((a,b)=>Number((allServices.find(s=>s.id===b.service_id)||{}).price||0)-Number((allServices.find(s=>s.id===a.service_id)||{}).price||0)).slice(0,Number(g.max_select||1)).reduce((n,o)=>n+Number((allServices.find(s=>s.id===o.service_id)||{}).price||0),0),0);
+ const choiceMinutes=serviceChoices.reduce((sum,g)=>sum+(g.options||[]).slice().sort((a,b)=>Number((allServices.find(s=>s.id===b.service_id)||{}).duration||0)-Number((allServices.find(s=>s.id===a.service_id)||{}).duration||0)).slice(0,Number(g.max_select||1)).reduce((n,o)=>n+Number((allServices.find(s=>s.id===o.service_id)||{}).duration||0),0),0);
+ const duration=selected.reduce((n,s)=>n+Number(s.duration||0),0)+choiceMinutes;
+ const original=selected.reduce((n,s)=>n+Number(s.price||0),0)+addons.reduce((n,a)=>n+Number(a.price||0),0)+choiceServices;
  const hasFacial=selected.some(s=>category(s.id)==="facial"),hasBody=selected.some(s=>category(s.id)==="body");
  const free=item.free_extras_items??item.free_extras??[];
  const set=(k,v)=>onChange({...item,[k]:v});
