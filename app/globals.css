@@ -1175,3 +1175,112 @@
 .offerPreviewLuxuryBody .offerPreviewCompliment{border:0!important;box-shadow:none!important}
 .offerPreviewLuxuryBody .offerPreviewCompliment::before,
 .offerPreviewLuxuryBody .offerPreviewCompliment::after{display:none!important;content:none!important}
+
+
+/* VALE BEAUTY — refined, quieter offer preview */
+.offerPreviewLuxury{
+  width:min(760px,100%)!important;
+  max-width:760px!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;
+  min-height:390px!important;
+  border:1px solid #e8dfd3!important;
+  border-radius:2px!important;
+  overflow:hidden!important;
+  background:#faf7f1!important;
+  box-shadow:0 12px 34px rgba(52,39,34,.08)!important;
+}
+.offerPreviewLuxuryVisual{
+  height:auto!important;
+  min-height:390px!important;
+  max-height:none!important;
+  background:linear-gradient(145deg,#b49a88 0%,#80665d 100%)!important;
+}
+.offerPreviewLuxuryVisual:after{display:none!important}
+.offerPreviewLuxuryVisual>div{
+  left:25px!important;right:18px!important;bottom:24px!important;
+  text-shadow:none!important;
+}
+.offerPreviewLuxuryVisual span{
+  font:italic 27px/1.1 Fraunces,Georgia,serif!important;
+  letter-spacing:.035em!important;color:#fffaf3!important;
+}
+.offerPreviewLuxuryVisual i{
+  width:auto!important;height:auto!important;background:none!important;
+  font:8px Inter,Arial,sans-serif!important;letter-spacing:.2em!important;
+  color:rgba(255,250,243,.82)!important;
+}
+.offerPreviewLuxuryBody{
+  padding:36px 36px 30px!important;
+  display:flex!important;flex-direction:column!important;
+  justify-content:center!important;text-align:left!important;
+  background:#faf7f1!important;
+}
+.offerPreviewLuxuryBody .offerPreviewBrand{
+  font:600 8px Inter,Arial,sans-serif!important;
+  letter-spacing:.22em!important;color:#79675c!important;
+  margin-bottom:18px!important;
+}
+.offerPreviewLuxuryBody>small:first-of-type{
+  font:600 8px Inter,Arial,sans-serif!important;
+  letter-spacing:.2em!important;color:#a18a70!important;
+}
+.offerPreviewLuxuryBody h2{
+  font:italic 38px/1.05 Fraunces,Georgia,serif!important;
+  letter-spacing:-.02em!important;color:#352b28!important;
+  margin:9px 0 10px!important;
+}
+.offerPreviewLuxuryBody .offerPreviewLuxuryServicesTop{
+  margin:0 0 23px!important;padding:0!important;border:0!important;
+  font:11px/1.6 Inter,Arial,sans-serif!important;
+  letter-spacing:.025em!important;color:#786b63!important;
+}
+.offerPreviewLuxuryBody .offerPreviewLuxuryPrice{
+  display:flex!important;align-items:baseline!important;gap:12px!important;
+  border:0!important;box-shadow:none!important;
+  margin:0 0 22px!important;padding:0!important;
+}
+.offerPreviewLuxuryPrice del{font:12px Inter,Arial,sans-serif!important;color:#aa9d91!important}
+.offerPreviewLuxuryPrice strong{font:40px/1 Fraunces,Georgia,serif!important;font-weight:500!important;color:#365743!important}
+.offerPreviewLuxuryPrice span{
+  margin-left:auto!important;border:0!important;padding:0!important;
+  font:600 8px Inter,Arial,sans-serif!important;letter-spacing:.12em!important;
+  color:#9a805f!important;white-space:nowrap!important;
+}
+.offerPreviewLuxuryBody .offerPreviewCompliments,
+.offerPreviewLuxuryBody .offerPreviewChoice{
+  border:0!important;box-shadow:none!important;
+  margin:0 0 20px!important;padding:0!important;
+}
+.offerPreviewLuxuryBody .offerPreviewComplimentsHeading{
+  margin:0 0 10px!important;display:block!important;
+}
+.offerPreviewLuxuryBody .offerPreviewComplimentsHeading span{
+  font:600 8px Inter,Arial,sans-serif!important;letter-spacing:.16em!important;
+  color:#9a805f!important;
+}
+.offerPreviewLuxuryBody .offerPreviewComplimentsHeading i{display:none!important}
+.offerPreviewLuxuryBody .offerPreviewComplimentsList{gap:9px!important}
+.offerPreviewLuxuryBody .offerPreviewCompliment{
+  border:0!important;box-shadow:none!important;padding:0!important;
+  display:flex!important;align-items:center!important;gap:9px!important;
+}
+.offerPreviewLuxuryBody .offerPreviewComplimentMark{font-size:13px!important;color:#b59a75!important}
+.offerPreviewLuxuryBody .offerPreviewComplimentText{font:12px/1.45 Inter,Arial,sans-serif!important;color:#554942!important}
+.offerPreviewLuxuryBody .offerPreviewCompliment em{
+  border:0!important;padding:0!important;background:none!important;
+  font:600 7px Inter,Arial,sans-serif!important;letter-spacing:.12em!important;
+  color:#a18a70!important;
+}
+.offerPreviewLuxuryButton{
+  margin-top:2px!important;border:0!important;
+  background:#70434a!important;color:#fffaf4!important;
+  padding:15px 14px!important;font:600 8px Inter,Arial,sans-serif!important;
+  letter-spacing:.2em!important;
+}
+@media(max-width:650px){
+ .offerPreviewLuxury{grid-template-columns:1fr!important;min-height:0!important}
+ .offerPreviewLuxuryVisual{height:155px!important;min-height:155px!important}
+ .offerPreviewLuxuryBody{padding:25px 22px!important}
+ .offerPreviewLuxuryBody h2{font-size:32px!important}
+}
