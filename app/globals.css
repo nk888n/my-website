@@ -1382,3 +1382,17 @@
  .offerEditorCard .offerOrGroup .offerServiceGroupList>label{grid-template-columns:1fr}
  .offerEditorCard .offerOrGroup .offerServiceGroupList>label small{grid-column:1}
 }
+
+/* OR option complimentary extra editor layout */
+.offerServiceGroupList{display:grid;grid-template-columns:1fr;gap:12px}
+.offerChoiceOption{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 16px;border:1px solid #e9dfd7;border-radius:10px;background:#fffdfa;min-width:0}
+.offerChoiceOptionTop{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:12px;min-width:0}
+.offerChoiceOptionNumber{font-size:10px;font-weight:700;letter-spacing:.12em;color:#8b6d68}
+.offerChoiceOptionTop select,.offerChoiceOptionTop input{width:100%;min-width:0;box-sizing:border-box}
+.offerChoiceOptionMeta{display:block;margin-left:100px;color:#8c8179;font-size:11px;line-height:1.45}
+.offerOptionFree{display:grid;grid-template-columns:1fr;gap:6px;margin-left:100px;padding:11px 12px;border-radius:8px;background:#f7f1ec;min-width:0}
+.offerOptionFree label{display:block!important;font-size:12px!important;font-weight:600;color:#51423f;line-height:1.4}
+.offerOptionFree label span{font-weight:400;color:#8e8179}
+.offerOptionFree input{width:100%;min-width:0;box-sizing:border-box;padding:10px 12px;border:1px solid #dfd2c9;border-radius:6px;background:#fff;font-size:13px}
+.offerOptionFree small{font-size:11px;line-height:1.4;color:#8a7d75}
+@media(max-width:700px){.offerChoiceOptionTop{grid-template-columns:1fr;gap:6px}.offerChoiceOptionMeta,.offerOptionFree{margin-left:0}}
