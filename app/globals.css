@@ -1284,3 +1284,53 @@
  .offerPreviewLuxuryBody{padding:25px 22px!important}
  .offerPreviewLuxuryBody h2{font-size:32px!important}
 }
+
+
+/* Offer preview: deliberate editorial spacing and clear reading order */
+.offerPreviewLuxury{align-items:stretch!important;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important}
+.offerPreviewLuxuryBody{
+  min-height:390px!important;height:100%!important;
+  padding:38px 38px 32px!important;
+  justify-content:flex-start!important;
+  align-items:stretch!important;text-align:left!important;
+  gap:0!important;
+}
+.offerPreviewLuxuryBody .offerPreviewBrand{margin:0 0 28px!important;line-height:1.5!important}
+.offerPreviewLuxuryBody>small:first-of-type{display:block!important;margin:0 0 12px!important}
+.offerPreviewLuxuryBody h2{margin:0 0 12px!important;line-height:1.08!important}
+.offerPreviewLuxuryBody .offerPreviewLuxuryServicesTop{
+  margin:0 0 30px!important;min-height:18px!important;
+  line-height:1.65!important;
+}
+.offerPreviewLuxuryBody .offerPreviewLuxuryPrice{
+  width:100%!important;justify-content:flex-start!important;
+  align-items:center!important;gap:13px!important;
+  margin:0 0 27px!important;padding:0 0 20px!important;
+  border-bottom:1px solid #e8dfd3!important;
+}
+.offerPreviewLuxuryBody .offerPreviewLuxuryPrice strong{font-size:42px!important;line-height:1!important}
+.offerPreviewLuxuryBody .offerPreviewLuxuryPrice span{margin-left:auto!important;white-space:nowrap!important}
+.offerPreviewLuxuryBody .offerPreviewCompliments,
+.offerPreviewLuxuryBody .offerPreviewChoice{
+  margin:0 0 24px!important;padding:0!important;
+  border:0!important;background:transparent!important;
+}
+.offerPreviewLuxuryBody .offerPreviewComplimentsHeading{margin:0 0 13px!important;gap:0!important}
+.offerPreviewLuxuryBody .offerPreviewComplimentsHeading i{display:none!important}
+.offerPreviewLuxuryBody .offerPreviewComplimentsHeading span{letter-spacing:.18em!important}
+.offerPreviewLuxuryBody .offerPreviewComplimentsList{gap:11px!important}
+.offerPreviewLuxuryBody .offerPreviewCompliment{gap:10px!important;padding:0!important}
+.offerPreviewLuxuryBody .offerPreviewComplimentText{font-size:12px!important;line-height:1.5!important}
+.offerPreviewLuxuryBody .offerPreviewCompliment em{margin-left:auto!important}
+.offerPreviewLuxuryBody .offerPreviewLuxuryButton{
+  margin-top:auto!important;width:100%!important;min-height:44px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+@media(max-width:650px){
+ .offerPreviewLuxury{grid-template-columns:1fr!important}
+ .offerPreviewLuxuryBody{min-height:0!important;height:auto!important;padding:27px 23px!important}
+ .offerPreviewLuxuryBody .offerPreviewBrand{margin-bottom:22px!important}
+ .offerPreviewLuxuryBody .offerPreviewLuxuryServicesTop{margin-bottom:22px!important}
+ .offerPreviewLuxuryBody .offerPreviewLuxuryPrice{margin-bottom:22px!important}
+ .offerPreviewLuxuryBody .offerPreviewLuxuryButton{margin-top:10px!important}
+}
