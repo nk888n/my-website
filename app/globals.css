@@ -1396,3 +1396,5 @@
 .offerOptionFree input{width:100%;min-width:0;box-sizing:border-box;padding:10px 12px;border:1px solid #dfd2c9;border-radius:6px;background:#fff;font-size:13px}
 .offerOptionFree small{font-size:11px;line-height:1.4;color:#8a7d75}
 @media(max-width:700px){.offerChoiceOptionTop{grid-template-columns:1fr;gap:6px}.offerChoiceOptionMeta,.offerOptionFree{margin-left:0}}
+
+.offerOptionFree textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px 12px;border:1px solid #dfd2c9;border-radius:6px;background:#fff;font:inherit;font-size:13px;line-height:1.5;resize:vertical;min-height:58px}
