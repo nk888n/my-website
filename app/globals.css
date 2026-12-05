@@ -182,7 +182,7 @@
 .offerPreviewLuxuryBody>small:first-of-type{font:700 8px Inter,Arial,sans-serif;letter-spacing:.24em;color:#a27d55}
 .offerPreviewLuxuryBody h2{font:italic 40px/1.02 Fraunces,Georgia,serif;color:#352522;margin:8px 0 12px}
 .offerPreviewLuxuryBody>p:first-of-type{font:14px/1.6 Inter,Arial,sans-serif;color:#77665d;margin:0 0 17px}
-.offerPreviewLuxuryPrice{display:flex;align-items:baseline;gap:10px;border-top:1px solid #dfd1be;border-bottom:1px solid #dfd1be;padding:12px 0}
+.offerPreviewLuxuryPrice{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #dfd1be;padding:12px 0}
 .offerPreviewLuxuryPrice del{font:13px Inter,Arial,sans-serif;color:#9a8d83}
 .offerPreviewLuxuryPrice strong{font:500 38px Fraunces,Georgia,serif;color:#743e43}
 .offerPreviewLuxuryPrice span{margin-left:auto;font:700 7px Inter,Arial,sans-serif;letter-spacing:.16em;color:#967348;border:1px solid #c8ad83;padding:7px 8px}
