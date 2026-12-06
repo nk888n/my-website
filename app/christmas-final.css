@@ -77,4 +77,13 @@ body:has(.holidayHome) .footer a{color:#fff0d6!important}
 .holidayCta{margin-top:24px!important}
 body:has(.holidayHome) .footer:before,body:has(.holidayHome) .footer:after{width:76px!important;height:82px!important}
 }
-\n\n/* Three balanced Christmas pine clusters across the hero-to-intro transition */\n.holidayThreePineDivider{position:relative!important;z-index:20!important;height:0!important;width:100%!important;pointer-events:none!important}\n.holidayThreePineDivider img{position:absolute!important;display:block!important;object-fit:contain!important;filter:drop-shadow(0 7px 9px rgba(40,28,16,.22))!important}\n.holidayPineCenter{width:clamp(280px,43vw,590px)!important;height:clamp(125px,17vw,220px)!important;left:50%!important;top:-92px!important;transform:translateX(-50%)!important;z-index:3!important}\n.holidayPineSide{width:clamp(150px,23vw,310px)!important;height:clamp(95px,12vw,160px)!important;top:-56px!important;z-index:2!important}\n.holidayPineSideLeft{left:clamp(0px,3.5vw,55px)!important;transform:rotate(-5deg)!important}\n.holidayPineSideRight{right:clamp(0px,3.5vw,55px)!important;transform:scaleX(-1) rotate(-5deg)!important}\n@media(max-width:700px){.holidayPineCenter{width:clamp(220px,68vw,340px)!important;height:125px!important;top:-68px!important}.holidayPineSide{width:clamp(105px,31vw,155px)!important;height:88px!important;top:-42px!important}.holidayPineSideLeft{left:-12px!important}.holidayPineSideRight{right:-12px!important}}\n
+
+
+/* Three balanced Christmas pine clusters across the hero-to-intro transition */
+.holidayThreePineDivider{position:relative!important;z-index:20!important;height:0!important;width:100%!important;pointer-events:none!important}
+.holidayThreePineDivider img{position:absolute!important;display:block!important;object-fit:contain!important;filter:drop-shadow(0 7px 9px rgba(40,28,16,.22))!important}
+.holidayPineCenter{width:clamp(280px,43vw,590px)!important;height:clamp(125px,17vw,220px)!important;left:50%!important;top:-92px!important;transform:translateX(-50%)!important;z-index:3!important}
+.holidayPineSide{width:clamp(150px,23vw,310px)!important;height:clamp(95px,12vw,160px)!important;top:-56px!important;z-index:2!important}
+.holidayPineSideLeft{left:clamp(0px,3.5vw,55px)!important;transform:rotate(-5deg)!important}
+.holidayPineSideRight{right:clamp(0px,3.5vw,55px)!important;transform:scaleX(-1) rotate(-5deg)!important}
+@media(max-width:700px){.holidayPineCenter{width:clamp(220px,68vw,340px)!important;height:125px!important;top:-68px!important}.holidayPineSide{width:clamp(105px,31vw,155px)!important;height:88px!important;top:-42px!important}.holidayPineSideLeft{left:-12px!important}.holidayPineSideRight{right:-12px!important}}
