@@ -1439,3 +1439,46 @@
  .offerPopup.offerTheme-holiday .offerPopupLayout:after{width:112px;height:72px}
  .offerPopup.offerTheme-holiday .offerPopupVisual{position:relative}
 }
+
+
+/* Christmas greenery frame for the actual homepage offer popup */
+.offerPopup.offerPopupChristmas{
+  position:relative!important;
+  overflow:visible!important;
+  border:1px solid #c8aa73!important;
+  box-shadow:0 22px 65px rgba(24,15,12,.28),0 0 0 5px rgba(201,173,125,.13)!important;
+}
+.offerPopup.offerPopupChristmas .offerPopupLayout{
+  position:relative!important;
+  overflow:hidden!important;
+  border-radius:inherit!important;
+}
+.offerPopup.offerPopupChristmas .offerPopupLayout:before,
+.offerPopup.offerPopupChristmas .offerPopupLayout:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:6;
+  pointer-events:none;
+  background-repeat:no-repeat;
+}
+.offerPopup.offerPopupChristmas .offerPopupLayout:before{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 110'%3E%3Cg fill='none' stroke='%233e5944' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M-8 8Q40 22 105 92M8 14l-5 -12m25 27L22 9m34 39L43 28m38 37L66 47m35 41L91 68M24 23L9 24m43 26L34 48m48 22L62 68'/%3E%3C/g%3E%3Cg fill='%23a51f2d'%3E%3Ccircle cx='40' cy='17' r='6'/%3E%3Ccircle cx='52' cy='25' r='5'/%3E%3Ccircle cx='33' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 110'%3E%3Cg fill='none' stroke='%233e5944' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M-8 8Q40 22 105 92M8 14l-5 -12m25 27L22 9m34 39L43 28m38 37L66 47m35 41L91 68M24 23L9 24m43 26L34 48m48 22L62 68'/%3E%3C/g%3E%3Cg fill='%23a51f2d'%3E%3Ccircle cx='40' cy='17' r='6'/%3E%3Ccircle cx='52' cy='25' r='5'/%3E%3Ccircle cx='33' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:150px 92px,150px 92px;
+  background-position:top left,top right;
+}
+.offerPopup.offerPopupChristmas .offerPopupLayout:after{
+  transform:rotate(180deg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 110'%3E%3Cg fill='none' stroke='%233e5944' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M-8 8Q40 22 105 92M8 14l-5 -12m25 27L22 9m34 39L43 28m38 37L66 47m35 41L91 68M24 23L9 24m43 26L34 48m48 22L62 68'/%3E%3C/g%3E%3Cg fill='%23a51f2d'%3E%3Ccircle cx='40' cy='17' r='6'/%3E%3Ccircle cx='52' cy='25' r='5'/%3E%3Ccircle cx='33' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 110'%3E%3Cg fill='none' stroke='%233e5944' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M-8 8Q40 22 105 92M8 14l-5 -12m25 27L22 9m34 39L43 28m38 37L66 47m35 41L91 68M24 23L9 24m43 26L34 48m48 22L62 68'/%3E%3C/g%3E%3Cg fill='%23a51f2d'%3E%3Ccircle cx='40' cy='17' r='6'/%3E%3Ccircle cx='52' cy='25' r='5'/%3E%3Ccircle cx='33' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:150px 92px,150px 92px;
+  background-position:top left,top right;
+}
+.offerPopup.offerPopupChristmas .offerPopupClose{z-index:9!important}
+@media(max-width:650px){
+  .offerPopup.offerPopupChristmas .offerPopupLayout:before,
+  .offerPopup.offerPopupChristmas .offerPopupLayout:after{background-size:94px 62px,94px 62px}
+}
