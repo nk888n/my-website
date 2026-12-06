@@ -1482,3 +1482,59 @@
   .offerPopup.offerPopupChristmas .offerPopupLayout:before,
   .offerPopup.offerPopupChristmas .offerPopupLayout:after{background-size:94px 62px,94px 62px}
 }
+
+
+/* VALE BEAUTY Christmas offer popup — balanced photographic corner frame */
+.offerPopup.offerPopupChristmas{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid #c9a66a!important;
+  border-radius:5px!important;
+  box-shadow:0 28px 90px rgba(22,14,10,.38),inset 0 0 0 3px rgba(255,255,255,.42)!important;
+  background:#fff5e8!important;
+}
+.offerPopup.offerPopupChristmas:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:5!important;
+  inset:0!important;
+  pointer-events:none!important;
+  background-image:
+    url("/christmas/vb-christmas-corner.webp"),
+    url("/christmas/vb-christmas-corner.webp"),
+    url("/christmas/vb-christmas-corner.webp"),
+    url("/christmas/vb-christmas-corner.webp")!important;
+  background-repeat:no-repeat!important;
+  background-size:clamp(105px,17vw,176px) clamp(105px,17vw,176px)!important;
+  background-position:left top,right top,left bottom,right bottom!important;
+  filter:drop-shadow(0 3px 5px rgba(42,25,14,.18))!important;
+  opacity:.98!important;
+}
+.offerPopup.offerPopupChristmas:after{
+  content:""!important;
+  position:absolute!important;
+  z-index:4!important;
+  inset:5px!important;
+  border:1px solid rgba(201,166,106,.66)!important;
+  pointer-events:none!important;
+}
+.offerPopupChristmas .offerPopupVisual,
+.offerPopupChristmas .offerPopupBody{position:relative!important;z-index:1!important}
+.offerPopupChristmas .offerPopupVisual:after{
+  content:""!important;position:absolute!important;inset:0!important;
+  border-right:1px solid rgba(201,166,106,.7)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,248,230,.12)!important;
+  pointer-events:none!important;
+}
+.offerPopupChristmas .offerPopupBody{background:linear-gradient(145deg,#fff8ee 0%,#f7eee2 100%)!important}
+.offerPopupChristmas .offerPopupButton{background:linear-gradient(105deg,#761720,#941f2a)!important;border-color:#c9a66a!important}
+.offerPopupChristmas .offerPopupOtherButton{border-color:#c9a66a!important;color:#6f3432!important}
+.offerPopupChristmas .offerPopupFootnote{color:#987956!important}
+@media(max-width:650px){
+ .offerPopup.offerPopupChristmas:before{
+  background-size:88px 88px!important;
+  opacity:.92!important;
+ }
+ .offerPopupChristmas .offerPopupVisual:after{border-right:0!important;border-bottom:1px solid rgba(201,166,106,.7)!important}
+}
