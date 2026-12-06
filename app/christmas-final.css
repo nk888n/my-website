@@ -87,3 +87,39 @@ body:has(.holidayHome) .footer:before,body:has(.holidayHome) .footer:after{width
 .holidayPineSideLeft{left:clamp(0px,3.5vw,55px)!important;transform:rotate(-5deg)!important}
 .holidayPineSideRight{right:clamp(0px,3.5vw,55px)!important;transform:scaleX(-1) rotate(-5deg)!important}
 @media(max-width:700px){.holidayPineCenter{width:clamp(220px,68vw,340px)!important;height:125px!important;top:-68px!important}.holidayPineSide{width:clamp(105px,31vw,155px)!important;height:88px!important;top:-42px!important}.holidayPineSideLeft{left:-12px!important}.holidayPineSideRight{right:-12px!important}}
+
+
+/* Christmas transition: make the pine arrangement visible and reduce the empty band */
+.holidayThreePineDivider{
+  height:clamp(112px,13vw,168px)!important;
+  margin-top:-2px!important;
+  margin-bottom:-34px!important;
+  overflow:visible!important;
+}
+.holidayThreePineDivider img{
+  display:block!important;
+  object-fit:contain!important;
+  opacity:1!important;
+}
+.holidayPineCenter{
+  width:clamp(300px,42vw,560px)!important;
+  height:clamp(112px,14vw,178px)!important;
+  top:-12px!important;
+}
+.holidayPineSide{
+  width:clamp(170px,24vw,315px)!important;
+  height:clamp(95px,11vw,145px)!important;
+  top:5px!important;
+}
+.holidayPineSideLeft{left:clamp(0px,3vw,42px)!important}
+.holidayPineSideRight{right:clamp(0px,3vw,42px)!important}
+.holidayIntro{
+  min-height:250px!important;
+  padding:clamp(38px,4.5vw,58px) clamp(24px,10vw,140px) 42px!important;
+}
+@media(max-width:700px){
+  .holidayThreePineDivider{height:92px!important;margin-bottom:-24px!important}
+  .holidayPineCenter{width:clamp(220px,67vw,330px)!important;height:100px!important;top:-5px!important}
+  .holidayPineSide{width:clamp(112px,31vw,155px)!important;height:78px!important;top:7px!important}
+  .holidayIntro{min-height:230px!important;padding:36px 16px 34px!important}
+}
