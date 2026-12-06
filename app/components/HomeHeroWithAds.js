@@ -15,7 +15,7 @@ export default function HomeHeroWithAds() {
       <div className="hero holidayHero">
         <img
           className="holidayHeroPortrait"
-          src="/services/hero.jpg"
+          src="/services/hero.jpeg"
           alt="VALE BEAUTY VK beauty professional in her studio"
           fetchPriority="high"
           decoding="async"
