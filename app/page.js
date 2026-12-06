@@ -24,7 +24,7 @@ export default function Home() {
       <OffersPopup />
       <HomeHeroWithAds />
 
-      <section className="intro holidayIntro">
+      <div className="holidayThreePineDivider" aria-hidden="true">\n        <img className="holidayPineSide holidayPineSideLeft" src="/christmas/vb-christmas-corner.webp" alt="" />\n        <img className="holidayPineCenter" src="/christmas/vb-christmas-corner.webp" alt="" />\n        <img className="holidayPineSide holidayPineSideRight" src="/christmas/vb-christmas-corner.webp" alt="" />\n      </div>\n\n      <section className="intro holidayIntro">
         <ChristmasCorner className="holidayIntroCorner holidayIntroCornerLeft" image="wreath" />
         <ChristmasCorner className="holidayIntroCorner holidayIntroCornerRight" image="lantern" />
         <div className="gold">THE VALE EXPERIENCE</div>
