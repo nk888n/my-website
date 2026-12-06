@@ -123,3 +123,16 @@ body:has(.holidayHome) .footer:before,body:has(.holidayHome) .footer:after{width
   .holidayPineSide{width:clamp(112px,31vw,155px)!important;height:78px!important;top:7px!important}
   .holidayIntro{min-height:230px!important;padding:36px 16px 34px!important}
 }
+
+
+/* Remove all decorative holly/branch overlays from the homepage offer popup only. */
+.offerPopup.offerTheme-holiday .offerPopupLayout::before,
+.offerPopup.offerTheme-holiday .offerPopupLayout::after,
+.offerPopup.offerPopupChristmas::before,
+.offerPopup.offerPopupChristmas::after,
+.offerPopup.offerPopupChristmas .offerPopupLayout::before,
+.offerPopup.offerPopupChristmas .offerPopupLayout::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
