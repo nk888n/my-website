@@ -19,9 +19,10 @@ function VipOfferCard({offer}) {
   if(!offer)return null;
   const image=offer.detail_image_url||offer.popup_image_url;
   const included=(offer.services||[]).map(s=>s.name).filter(Boolean);
-  return <a className="vipOfferCard" href="/offers" aria-label="View the VIP Deep Cleansing and Back Massage offer">
-    <span className="vipOfferImage">{image?<img src={image} alt="VIP Deep Cleansing and Back Massage offer"/>:null}<span className="vipOfferImageShade"/></span>
-    <span className="vipOfferContent"><span className="vipOfferFlag">✦ VIP LIMITED-TIME OFFER ✦</span><strong className="vipOfferTitle">{included.length?included.join(" + "):"Deep Cleansing + Back Massage"}</strong><span className="vipOfferDuration">{Number(offer.total_duration_minutes)||90} MINUTES OF CARE</span><span className="vipOfferPrice"><del>${Number(offer.original_price||140).toFixed(2)}</del><b>${Number(offer.offer_price||80).toFixed(2)}</b></span><span className="vipOfferAction">DISCOVER VIP OFFER ↗</span></span><span className="vipOfferShimmer"/>
+  return <a className="vipOfferCard christmasVipServiceCard" href="/offers" aria-label={`Discover ${offer.title||"VIP"} offer`}>
+    <span className="vipChristmasLights" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/></span>
+    <span className="vipOfferImage">{image?<img src={image} alt={offer.title||"VALE BEAUTY VIP offer"}/>:null}<span className="vipOfferImageShade"/></span>
+    <span className="vipOfferContent"><span className="vipOfferFlag">✦ CHRISTMAS VIP · EXCLUSIVE ✦</span><strong className="vipOfferTitle">{offer.title||"VALE VIP EXPERIENCE"}</strong><span className="vipOfferDuration">{Number(offer.total_duration_minutes)||90} MINUTES OF LUXURY CARE</span><span className="vipOfferPrice"><del>${Number(offer.original_price||0).toFixed(2)}</del><b>${Number(offer.offer_price||0).toFixed(2)}</b></span><span className="vipOfferAction">DISCOVER VIP OFFER ↗</span></span><span className="vipOfferShimmer"/>
   </a>;
 }
 
@@ -99,7 +100,7 @@ export default function ServicesClient({sections,initialSelection}){
   const [discounts,setDiscounts]=useState([]);
   const [customer,setCustomer]=useState(null);
   const [rewards,setRewards]=useState([]);
-  const [vipOffer,setVipOffer]=useState(null);
+  const [vipOffers,setVipOffers]=useState([]);
 
   useEffect(()=>{
     try{
@@ -115,7 +116,7 @@ export default function ServicesClient({sections,initialSelection}){
     try{sessionStorage.setItem(STORAGE_KEY,JSON.stringify(sel));}catch{}
   },[sel]);
 
-  useEffect(()=>{let dead=false;fetch("/api/offers",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(dead)return;const match=(j.offers||[]).find(o=>Number(o.original_price)===140&&Number(o.offer_price)===80&&(o.services||[]).some(s=>s.name==="Deep Cleansing Facial")&&(o.services||[]).some(s=>s.name==="Back Massage"));setVipOffer(match||null);}).catch(()=>{});return()=>{dead=true};},[]);
+  useEffect(()=>{let dead=false;fetch("/api/offers",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(dead)return;const matches=(j.offers||[]).filter(o=>/\\bvip\\b/i.test(`${o.title||""} ${o.nav_label||""}`)&&Date.parse(o.ends_at)>Date.now()).sort((a,b)=>Number(a.homepage_order||999)-Number(b.homepage_order||999));setVipOffers(matches);}).catch(()=>{});return()=>{dead=true};},[]);
 
   useEffect(()=>{
     let dead=false;
@@ -229,12 +230,12 @@ export default function ServicesClient({sections,initialSelection}){
         </div>
       )}
 
-      <div className="serviceSections">
+      <a className="christmasOffersNotice" href="/offers"><span className="christmasNoticeLights">✦ ✧ ✦ ✧ ✦</span><strong>Christmas Offers Are Here!</strong><span>Discover our exclusive Christmas packages and special VIP experiences.</span><b>EXPLORE CHRISTMAS OFFERS ↗</b></a><div className="serviceSections">
         {sections.map(([title,items])=>(
           <div key={title} className={`serviceSection ${title==="Eyebrow Threading"?"eyebrowSection":""}`}>
             <h2>{title}</h2>
             <div className="serviceGrid">
-              {title==="Facial Treatments" && <VipOfferCard offer={vipOffer}/>}
+              {title==="Facial Treatments" && vipOffers.map(offer=><VipOfferCard key={offer.id} offer={offer}/>)}
               {items.map(s=>(
                 <Card
                   key={s.id}
@@ -278,7 +279,7 @@ export default function ServicesClient({sections,initialSelection}){
         </div>
 
         <Link
-          className="btn"
+          className="btn christmasBookingButton"
           href={selected.length?`/booking?${query()}`:"/services"}
           style={{marginTop:12,pointerEvents:selected.length?"auto":"none",opacity:selected.length?1:.5}}
         >Continue Booking</Link>
