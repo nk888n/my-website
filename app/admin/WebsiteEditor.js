@@ -54,9 +54,11 @@ export default function WebsiteEditor({pin}){
  }
  function refreshLayers(){
   const doc=iframeRef.current?.contentDocument;if(!doc)return;
-  const nodes=[...doc.querySelectorAll("main section, main h1, main h2, main h3, main img, main a, main button, main p, main [data-site-custom-block], header, footer")];
+  const top=sectionEntries(doc),nodes=[...doc.querySelectorAll("main h1, main h2, main h3, main img, main a, main button, main p, main [data-site-custom-block], header, footer")];
   const seen=new Set();
-  setLayers(nodes.filter(el=>{const sel=selectorFor(el);if(!sel||seen.has(sel))return false;seen.add(sel);return true}).slice(0,100).map(el=>({selector:selectorFor(el),tag:el.tagName,label:elementLabel(el)})));
+  const sectionLayers=top.map(x=>({selector:selectorFor(x.el),tag:"SECTION",label:elementLabel(x.el),sectionKey:x.key}));
+  const other=nodes.map(el=>({selector:selectorFor(el),tag:el.tagName,label:elementLabel(el)})).filter(x=>x.selector&&!seen.has(x.selector)&&!seen.add(x.selector));
+  setLayers([...sectionLayers,...other].slice(0,100));
  }
  function onLoad(){
   const doc=iframeRef.current?.contentDocument;if(!doc)return;
@@ -158,7 +160,7 @@ export default function WebsiteEditor({pin}){
  function dragBlock(parent,index){dragRef.current={parent,index,type:"custom"}}
  function dropBlock(parent,index){const from=dragRef.current;if(!from||from.parent!==parent||from.type!=="custom"){dragRef.current=null;return}const list=[...(pageData().customBlocks?.[parent]||[])];const [item]=list.splice(from.index,1);list.splice(index,0,item);dragRef.current=null;updateBlockList(parent,list,"Section moved. Save changes to publish.")}
  function dragNativeSection(key){dragRef.current={type:"native",key}}
- function dropNativeSection(key){const from=dragRef.current;if(!from||from.type!=="native"||from.key===key){dragRef.current=null;return}const entries=sectionEntries(iframeRef.current?.contentDocument);const order=entries.map(x=>x.key);const a=order.indexOf(from.key),b=order.indexOf(key);if(a<0||b<0){dragRef.current=null;return}order.splice(a,1);order.splice(b,0,from.key);dragRef.current=null;setContent(prev=>{const pages={...(prev.pages||{})},current={...(pages[page]||{})};pages[page]={...current,sectionOrder:order};return{...prev,pages}});setDirty(true);setMsg("Page sections reordered. Publish to apply.")}
+ function dropNativeSection(key){const from=dragRef.current;if(!from||from.type!=="native"||from.key===key){dragRef.current=null;return}const doc=iframeRef.current?.contentDocument;if(!doc){dragRef.current=null;return}const entries=sectionEntries(doc);const order=entries.map(x=>x.key);const a=order.indexOf(from.key),b=order.indexOf(key);if(a<0||b<0){dragRef.current=null;return}order.splice(a,1);order.splice(b,0,from.key);dragRef.current=null;setContent(prev=>{const pages={...(prev.pages||{})},current={...(pages[page]||{})};pages[page]={...current,sectionOrder:order};return{...prev,pages}});setDirty(true);setMsg("Page sections reordered. Publish to apply.")}
  function duplicateSelectedSection(){if(!selected||selected.tag!=="SECTION")return;const el=iframeRef.current?.contentDocument?.querySelector(selected.selector);if(!el)return;const block={id:Date.now().toString(36)+Math.random().toString(36).slice(2),html:el.outerHTML};setContent(prev=>{const pages={...(prev.pages||{})},current={...(pages[page]||{})},customBlocks={...(current.customBlocks||{})};customBlocks.main=[...(customBlocks.main||[]),block];pages[page]={...current,customBlocks};return{...prev,pages}});setDirty(true);setMsg("Section duplicated. You can reorder it in Added sections.")}
 
  const g=content.globals||{};
