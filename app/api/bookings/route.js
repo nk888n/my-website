@@ -37,12 +37,9 @@ if(b.offerId){
  const facialService=services.some(s=>facialTreatments.some(x=>x.id===s.id)),bodyService=services.some(s=>bodyTreatments.some(x=>x.id===s.id));
  if((offer.addons||[]).some(a=>(a.category==="facial"&&!facialService)||(a.category==="body"&&!bodyService)))return NextResponse.json({error:"The package add-ons do not match the selected services."},{status:400});
  packageOffer=offer;
- // Match the exact public Offers page ordering: VIP first, then homepage_order.
- const {data:numberRows,error:numberError}=await c.from("beauty_offers").select("id,title,nav_label,homepage_order,starts_at,ends_at,is_active,show_offers_page").eq("is_active",true).eq("show_offers_page",true).lte("starts_at",now.toISO()).gt("ends_at",now.toISO());
- if(numberError)throw numberError;
- const visibleForNumber=(numberRows||[]).filter(x=>Date.parse(x.ends_at)>Date.now()).sort((a,z)=>Number(/\\bvip\\b/i.test(`${z.title||""} ${z.nav_label||""}`))-Number(/\\bvip\\b/i.test(`${a.title||""} ${a.nav_label||""}`))||Number(a.homepage_order||999)-Number(z.homepage_order||999));
- const numberIndex=visibleForNumber.findIndex(x=>String(x.id)===String(offer.id));
- packageNumber=numberIndex>=0?numberIndex+1:null;
+// Use the exact package numbers approved for the public Offers page; never derive numbers from database row order.
+ const PACKAGE_NUMBER_BY_TITLE={"PRINCESS VIP":1,"CHRISTMAS VIP":2,"VALE VIP":3,"GLOW QUEEN":4,"BLUSH BEAUTY":5,"ROSE VELVET":6,"DIAMOND BLISS":7,"PINK LUXE":8};
+ packageNumber=PACKAGE_NUMBER_BY_TITLE[String(offer.title||"").trim().toUpperCase()]??null;
 }const fa=(b.fa||[]).map(findAddon).filter(Boolean).filter(a=>facialAddonIds().includes(a.id)),ba=(b.ba||[]).map(findAddon).filter(Boolean).filter(a=>bodyAddonIds().includes(a.id));
 if((b.fa||[]).some(id=>!facialAddonIds().includes(String(id)))||(b.ba||[]).some(id=>!bodyAddonIds().includes(String(id)))||(fa.length&&!b.facial)||(ba.length&&!b.body))return NextResponse.json({error:"One of the selected add-ons is invalid for this booking."},{status:400});
 const includedAddonIds=new Set((packageOffer?.addons||[]).map(a=>String(a.id)));
