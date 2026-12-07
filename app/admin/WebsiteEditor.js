@@ -37,6 +37,7 @@ export default function WebsiteEditor({pin}){
     if(cfg.text!=null&&!["IMG","VIDEO","INPUT","TEXTAREA","SELECT","OPTION","UL","OL"].includes(el.tagName))el.textContent=cfg.text;
     if(el.tagName==="UL"||el.tagName==="OL"){el.querySelectorAll(":scope > [data-editor-list-item]").forEach(x=>x.remove());(cfg.appendListItems||[]).forEach(item=>{const li=doc.createElement("li");li.textContent=item;li.setAttribute("data-editor-list-item","true");el.appendChild(li)})}
     if(cfg.src&&(el.tagName==="IMG"||el.tagName==="VIDEO"))el.src=cfg.src;
+    if(cfg.src&&cfg.styles?.backgroundImage)el.style.backgroundImage=cfg.styles.backgroundImage;
     if(cfg.href&&el.tagName==="A")el.href=cfg.href;
     if(cfg.styles)Object.entries(cfg.styles).forEach(([k,v])=>el.style[k]=v||"");
   }));
@@ -70,9 +71,13 @@ export default function WebsiteEditor({pin}){
   const cfg=pageData().elements?.[sel]||{};
   const savedTransform=cfg.styles?.transform||"";
   const match=/translate\(\s*(-?[\d.]+)px\s*,\s*(-?[\d.]+)px\s*\)/.exec(savedTransform);
-  setSelected({selector:sel,tag:el.tagName,label:elementLabel(el),isMedia:["IMG","VIDEO"].includes(el.tagName),x:match?Number(match[1]):0,y:match?Number(match[2]):0});
+  const computed=el.ownerDocument.defaultView.getComputedStyle(el);
+  const isBackgroundMedia=!!computed.backgroundImage&&computed.backgroundImage!=="none";
+  const isMedia=["IMG","VIDEO"].includes(el.tagName)||isBackgroundMedia;
+  setSelected({selector:sel,tag:el.tagName,label:elementLabel(el),isMedia,isBackgroundMedia,x:match?Number(match[1]):0,y:match?Number(match[2]):0});
   setText(cfg.text!=null?cfg.text:(el.tagName==="IMG"?el.alt||"":el.tagName==="VIDEO"?"":el.innerText||""));setListItem("");
-  setSrc(cfg.src||el.currentSrc||el.src||"");setHref(cfg.href||el.href||"");setHidden(cfg.hidden===true);setStyles({...readStyles(el),...(cfg.styles||{})});
+  const bgMatch=computed.backgroundImage.match(/url\(["']?(.*?)["']?\)/);
+  setSrc(cfg.src||el.currentSrc||el.src||(bgMatch?bgMatch[1]:""));setHref(cfg.href||el.href||"");setHidden(cfg.hidden===true);setStyles({...readStyles(el),...(cfg.styles||{})});
   clearOutline(el.ownerDocument);el.setAttribute("data-editor-selected","true");el.style.outline="2px solid #b88b6a";
  }
  function updateCfg(patch){
@@ -90,7 +95,7 @@ export default function WebsiteEditor({pin}){
  function updateStyle(k,v){const next={...styles,[k]:v};setStyles(next);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el)el.style[k]=v||"";updateCfg({styles:next})}
  function addListItem(){if(!selected||!["UL","OL"].includes(selected.tag))return;const value=listItem.trim();if(!value)return;const el=iframeRef.current?.contentDocument?.querySelector(selected.selector);if(el){const li=el.ownerDocument.createElement("li");li.textContent=value;li.setAttribute("data-editor-list-item","true");el.appendChild(li)}setContent(prev=>{const pages={...(prev.pages||{})},current={...(pages[page]||{})},elements={...(current.elements||{})},cfg={...(elements[selected.selector]||{})};cfg.appendListItems=[...(cfg.appendListItems||[]),value];elements[selected.selector]=cfg;pages[page]={...current,elements};return {...prev,pages}});setListItem("");setDirty(true);setMsg("List item added. Save changes to publish.")}
  function changeText(v){if(["UL","OL"].includes(selected?.tag))return;setText(v);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el&&!["IMG","VIDEO","INPUT","TEXTAREA","SELECT","OPTION"].includes(el.tagName))el.textContent=v;updateCfg({text:v})}
- function changeSrc(v){setSrc(v);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el&&(el.tagName==="IMG"||el.tagName==="VIDEO"))el.src=v;updateCfg({src:v})}
+ function changeSrc(v){setSrc(v);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el&&(el.tagName==="IMG"||el.tagName==="VIDEO"))el.src=v;else if(el&&selected?.isBackgroundMedia){el.style.backgroundImage=v?`url("${v}")`:"none";}updateCfg(selected?.isBackgroundMedia?{src:v,styles:{...styles,backgroundImage:v?`url("${v}")`:"none"}}:{src:v})}
  function changeHref(v){setHref(v);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el?.tagName==="A")el.href=v;updateCfg({href:v})}
  function toggleHidden(){const v=!hidden;setHidden(v);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el)el.style.display=v?"none":"";updateCfg({hidden:v})}
  function moveBy(dx,dy){const x=Number(selected?.x||0)+dx,y=Number(selected?.y||0)+dy;const next={...styles,transform:"translate("+x+"px, "+y+"px)"};setStyles(next);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el)el.style.transform=next.transform;updateCfg({styles:next});setSelected(s=>({...s,x,y}))}
