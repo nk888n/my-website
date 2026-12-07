@@ -1540,38 +1540,21 @@
 }
 
 
-/* VALE BEAUTY homepage portrait: preserve the supplied circular portrait artwork. */
+/* VALE BEAUTY homepage portrait: show the supplied circular portrait cleanly, without its black square canvas. */
 .holidayHero{position:relative;overflow:hidden;isolation:isolate}
 .holidayHero .holidayHeroPortrait{
-  position:absolute!important;
-  z-index:2!important;
-  top:50%!important;
-  right:5%!important;
-  left:auto!important;
-  width:min(42vw,520px)!important;
-  height:auto!important;
-  aspect-ratio:1/1;
-  max-height:calc(100% - 44px);
-  object-fit:contain!important;
-  object-position:center!important;
-  border-radius:50%!important;
-  display:block!important;
-  transform:translateY(-50%)!important;
-  filter:none!important;
-  box-shadow:0 16px 42px rgba(0,0,0,.22);
+  position:absolute!important;z-index:2!important;top:50%!important;right:5%!important;left:auto!important;
+  width:min(42vw,520px)!important;height:auto!important;aspect-ratio:1/1;max-height:calc(100% - 44px);
+  object-fit:cover!important;object-position:center!important;border-radius:0!important;
+  clip-path:circle(45% at 50% 50%)!important;display:block!important;transform:translateY(-50%)!important;
+  filter:none!important;box-shadow:none!important;
 }
-.holidayHero:hover .holidayHeroPortrait,
-.holidayHero.active .holidayHeroPortrait{transform:translateY(-50%)!important;filter:none!important}
+.holidayHero:hover .holidayHeroPortrait,.holidayHero.active .holidayHeroPortrait{transform:translateY(-50%)!important;filter:none!important}
 .holidayHero:after{z-index:1!important;pointer-events:none}
 .holidayHero .hero-content{z-index:3!important;right:auto!important;left:7%!important;width:min(43%,570px)}
 @media(max-width:700px){
   .holidayHero{min-height:680px!important}
-  .holidayHero .holidayHeroPortrait{
-    top:26px!important;right:50%!important;left:auto!important;
-    width:min(78vw,390px)!important;max-height:none;
-    transform:translateX(50%)!important;
-  }
-  .holidayHero:hover .holidayHeroPortrait,
-  .holidayHero.active .holidayHeroPortrait{transform:translateX(50%)!important}
+  .holidayHero .holidayHeroPortrait{top:26px!important;right:50%!important;left:auto!important;width:min(78vw,390px)!important;max-height:none;transform:translate(50%,0)!important}
+  .holidayHero:hover .holidayHeroPortrait,.holidayHero.active .holidayHeroPortrait{transform:translate(50%,0)!important}
   .holidayHero .hero-content{left:7%!important;right:7%!important;bottom:28px!important;width:auto!important}
 }
