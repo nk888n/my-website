@@ -116,7 +116,7 @@ export default function ServicesClient({sections,initialSelection}){
     try{sessionStorage.setItem(STORAGE_KEY,JSON.stringify(sel));}catch{}
   },[sel]);
 
-  useEffect(()=>{let dead=false;fetch("/api/offers",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(dead)return;const matches=(j.offers||[]).filter(o=>/\\bvip\\b/i.test(`${o.title||""} ${o.nav_label||""}`)&&Date.parse(o.ends_at)>Date.now()).sort((a,b)=>Number(a.homepage_order||999)-Number(b.homepage_order||999));setVipOffers(matches);}).catch(()=>{});return()=>{dead=true};},[]);
+  useEffect(()=>{let dead=false;fetch("/api/offers",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(dead)return;const matches=(j.offers||[]).filter(o=>new RegExp("\\bvip\\b","i").test(`${o.title||""} ${o.nav_label||""}`)&&o.show_offers_page!==false&&Date.parse(o.ends_at)>Date.now()).sort((a,b)=>Number(a.homepage_order||999)-Number(b.homepage_order||999));setVipOffers(matches);}).catch(()=>{});return()=>{dead=true};},[]);
 
   useEffect(()=>{
     let dead=false;
