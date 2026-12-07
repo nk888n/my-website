@@ -281,7 +281,7 @@ export default function ServicesClient({sections,initialSelection}){
         <Link
           className="btn christmasBookingButton"
           href={selected.length?`/booking?${query()}`:"/services"}
-          style={{marginTop:12,pointerEvents:selected.length?"auto":"none",opacity:selected.length?1:.5}}
+          style={{marginTop:12,pointerEvents:selected.length?"auto":"none",opacity:selected.length?1:.5,background:"linear-gradient(110deg,#681827 0%,#a92739 52%,#681827 100%)",border:"1px solid #d4b16d",color:"#fff5e5",boxShadow:"0 4px 16px rgba(104,24,39,.28),0 0 10px rgba(212,177,109,.2)",letterSpacing:".12em"}}
         >Continue Booking</Link>
       </div>
     </div>
