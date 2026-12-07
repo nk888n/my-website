@@ -1576,3 +1576,13 @@
 .editorBlockRow button{border:1px solid var(--line);background:#faf8f6;min-width:25px;height:25px;cursor:pointer}
 .editorBlockRow button:disabled{opacity:.35;cursor:not-allowed}
 @media(max-width:900px){.siteEditorLayout{grid-template-columns:1fr}.siteEditorPanel{max-height:none}.siteEditorHead{align-items:flex-start;flex-direction:column}.siteEditorActions{flex-wrap:wrap}}
+
+
+/* Keep all hero images completely still on hover and focus. */
+.hero:hover img,
+.hero.active img,
+.holidayHero:hover img,
+.holidayHero.active img {
+  transform: none !important;
+  filter: none !important;
+}
