@@ -36,7 +36,8 @@ export default function WebsiteEditor({pin}){
   clearOutline(doc);
   const data=pageData();
   const sections=sectionEntries(doc);
-  if(Array.isArray(data.removedSections))sections.forEach(x=>{if(data.removedSections.includes(x.key))x.el.remove()});\n  if(Array.isArray(data.sectionOrder)&&data.sectionOrder.length){const byKey=new Map(sections.filter(x=>x.el.isConnected).map(x=>[x.key,x.el]));const ordered=data.sectionOrder.map(k=>byKey.get(k)).filter(Boolean);sections.forEach(x=>{if(x.el.isConnected&&!data.sectionOrder.includes(x.key))ordered.push(x.el)});const parent=sections.find(x=>x.el.isConnected)?.el.parentElement;if(parent)ordered.forEach(el=>parent.appendChild(el))}
+  if(Array.isArray(data.removedSections))sections.forEach(x=>{if(data.removedSections.includes(x.key))x.el.remove()});
+  if(Array.isArray(data.sectionOrder)&&data.sectionOrder.length){const byKey=new Map(sections.filter(x=>x.el.isConnected).map(x=>[x.key,x.el]));const ordered=data.sectionOrder.map(k=>byKey.get(k)).filter(Boolean);sections.forEach(x=>{if(x.el.isConnected&&!data.sectionOrder.includes(x.key))ordered.push(x.el)});const parent=sections.find(x=>x.el.isConnected)?.el.parentElement;if(parent)ordered.forEach(el=>parent.appendChild(el))}
   Object.entries(data.elements||{}).forEach(([sel,cfg])=>doc.querySelectorAll(sel).forEach(el=>{
     if(cfg.hidden===true)el.style.display="none";
     if(cfg.hidden===false)el.style.removeProperty("display");
