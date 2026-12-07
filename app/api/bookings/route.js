@@ -37,9 +37,10 @@ if(b.offerId){
  const facialService=services.some(s=>facialTreatments.some(x=>x.id===s.id)),bodyService=services.some(s=>bodyTreatments.some(x=>x.id===s.id));
  if((offer.addons||[]).some(a=>(a.category==="facial"&&!facialService)||(a.category==="body"&&!bodyService)))return NextResponse.json({error:"The package add-ons do not match the selected services."},{status:400});
  packageOffer=offer;
- const {data:orderedOffers, error:orderedOffersError}=await c.from("beauty_offers").select("id,title,homepage_order,starts_at,ends_at,is_active,show_offers_page").eq("is_active",true).eq("show_offers_page",true).lte("starts_at",now.toUTC().toISO()).gt("ends_at",now.toUTC().toISO()).order("homepage_order",{ascending:true}).order("starts_at",{ascending:true});
+ const {data:orderedOffers, error:orderedOffersError}=await c.from("beauty_offers").select("id,title,nav_label,homepage_order,starts_at,ends_at,is_active,show_offers_page").eq("is_active",true).eq("show_offers_page",true).lte("starts_at",now.toUTC().toISO()).gt("ends_at",now.toUTC().toISO()).order("homepage_order",{ascending:true}).order("starts_at",{ascending:true});
  if(orderedOffersError)throw orderedOffersError;
- const packageIndex=(orderedOffers||[]).findIndex(x=>String(x.id)===String(offer.id));
+ const visibleOrder=(orderedOffers||[]).sort((a,z)=>{const vipA=/\\bvip\\b/i.test(`${a.title||""} ${a.nav_label||""}`),vipZ=/\\bvip\\b/i.test(`${z.title||""} ${z.nav_label||""}`);return Number(vipZ)-Number(vipA)||Number(a.homepage_order||999)-Number(z.homepage_order||999)});
+ const packageIndex=visibleOrder.findIndex(x=>String(x.id)===String(offer.id));
  packageNumber=packageIndex>=0?packageIndex+1:null;
 }const fa=(b.fa||[]).map(findAddon).filter(Boolean).filter(a=>facialAddonIds().includes(a.id)),ba=(b.ba||[]).map(findAddon).filter(Boolean).filter(a=>bodyAddonIds().includes(a.id));
 if((b.fa||[]).some(id=>!facialAddonIds().includes(String(id)))||(b.ba||[]).some(id=>!bodyAddonIds().includes(String(id)))||(fa.length&&!b.facial)||(ba.length&&!b.body))return NextResponse.json({error:"One of the selected add-ons is invalid for this booking."},{status:400});
