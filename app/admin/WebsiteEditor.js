@@ -137,7 +137,7 @@ export default function WebsiteEditor({pin}){
  function openUpload(kind){uploadKind.current=kind;fileRef.current?.click()}
  async function upload(e){
   const file=e.target.files?.[0];e.target.value="";if(!file)return;
-  const isImage=uploadKind.current==="image";
+  const isImage=uploadKind.current!=="video";
   const form=new FormData();form.append("file",file);
   if(isImage)form.append("filename",file.name.replace(/\\.[^.]+$/,""));
   setMsg(isImage?"Uploading image to GitHub…":"Uploading video…");
