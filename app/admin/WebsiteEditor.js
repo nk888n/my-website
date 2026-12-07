@@ -66,13 +66,37 @@ export default function WebsiteEditor({pin}){
   applyPreview();refreshLayers();setFrameVersion(v=>v+1);
  }
  function handleCanvasPointerDown(e){
-  if(e.button!==0||!selected)return;const target=e.target?.closest?.("*");if(!target||selectorFor(target)!==selected.selector)return;
-  const rect=target.getBoundingClientRect();
-  const resizing=selected.isMedia&&e.clientX>=rect.right-22&&e.clientY>=rect.bottom-22;
-  if(resizing){const doc=target.ownerDocument;const finish=()=>{doc.removeEventListener("pointerup",finish,true);const box=target.getBoundingClientRect();const next={...readStyles(target),...styles,width:Math.round(box.width)+"px",height:Math.round(box.height)+"px"};setStyles(next);updateCfg({styles:next});};doc.addEventListener("pointerup",finish,true);return}
-  e.preventDefault();e.stopPropagation();const start={x:e.clientX,y:e.clientY,ox:Number(selected.x||0),oy:Number(selected.y||0)};dragRef.current=start;
-  const move=ev=>{const d=dragRef.current;if(!d)return;const x=d.ox+ev.clientX-d.x,y=d.oy+ev.clientY-d.y;const next={...styles,transform:"translate("+x+"px, "+y+"px)"};const node=iframeRef.current?.contentDocument?.querySelector(selected.selector);if(node)node.style.transform=next.transform;setStyles(next);setSelected(v=>({...v,x,y}));updateCfg({styles:next})};
-  const doc=target.ownerDocument;const up=()=>{dragRef.current=null;doc.removeEventListener("pointermove",move,true);doc.removeEventListener("pointerup",up,true)};doc.addEventListener("pointermove",move,true);doc.addEventListener("pointerup",up,true);
+  if(e.button!==0||!selected)return;
+  const doc=iframeRef.current?.contentDocument;
+  const node=doc?.querySelector(selected.selector);
+  if(!node||!(node===e.target||node.contains(e.target)))return;
+  const rect=node.getBoundingClientRect();
+  const resizing=selected.isMedia&&e.clientX>=rect.right-24&&e.clientY>=rect.bottom-24;
+  e.preventDefault();e.stopPropagation();
+  const start={x:e.clientX,y:e.clientY,left:rect.left,top:rect.top,width:rect.width,height:rect.height,ox:Number(selected.x||0),oy:Number(selected.y||0)};
+  dragRef.current={...start,type:resizing?"resize":"move"};
+  const move=ev=>{
+   const d=dragRef.current;if(!d)return;
+   if(d.type==="resize"){
+    const width=Math.max(40,Math.round(d.width+ev.clientX-d.x));
+    const height=Math.max(30,Math.round(d.height+ev.clientY-d.y));
+    node.style.width=width+"px";node.style.height=height+"px";node.style.maxWidth="none";node.style.objectFit=node.style.objectFit||"cover";
+    setStyles(prev=>({...prev,width:width+"px",height:height+"px"}));
+   }else{
+    const x=d.ox+ev.clientX-d.x,y=d.oy+ev.clientY-d.y;
+    const transform="translate("+x+"px, "+y+"px)";
+    node.style.transform=transform;
+    setStyles(prev=>({...prev,transform}));
+    setSelected(prev=>prev?({...prev,x,y}):prev);
+   }
+  };
+  const up=()=>{
+   const d=dragRef.current;if(!d)return;
+   const next={...readStyles(node),...(d.type==="resize"?{width:node.style.width,height:node.style.height}:{transform:node.style.transform})};
+   setStyles(next);updateCfg({styles:next});dragRef.current=null;
+   doc.removeEventListener("pointermove",move,true);doc.removeEventListener("pointerup",up,true);
+  };
+  doc.addEventListener("pointermove",move,true);doc.addEventListener("pointerup",up,true);
  }
  useEffect(()=>{const doc=iframeRef.current?.contentDocument;if(!doc)return;doc.addEventListener("click",handleClick,true);doc.addEventListener("pointerdown",handleCanvasPointerDown,true);return()=>{doc.removeEventListener("click",handleClick,true);doc.removeEventListener("pointerdown",handleCanvasPointerDown,true)}},[frameVersion,selected,styles,content,page]);
  function handleClick(e){
