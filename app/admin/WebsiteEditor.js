@@ -56,6 +56,9 @@ export default function WebsiteEditor({pin}){
   // Let service-card disclosure arrows work inside the editor preview.
   // The user can then select and edit the revealed detail text normally.
   if(el.closest(".cardactions .arrow"))return;
+  // Keep the homepage offer close control interactive in the editor preview.
+  // Closing the popup reveals the page underneath so its background image can be selected.
+  if(el.closest(".offerPopupClose"))return;
   e.preventDefault();e.stopPropagation();
   const sel=selectorFor(el);if(!sel)return;
   const cfg=pageData().elements?.[sel]||{};
