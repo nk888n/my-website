@@ -1586,3 +1586,14 @@
   transform: none !important;
   filter: none !important;
 }
+
+
+/* Keep the homepage hero portrait completely still on hover and focus. */
+.homeHeroOnly .hero img,
+.homeHeroOnly .hero:hover img,
+.homeHeroOnly .hero.active img,
+.homeHeroOnly .holidayHeroPortrait {
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
