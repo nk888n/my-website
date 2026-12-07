@@ -58,7 +58,13 @@ export default function WebsiteEditor({pin}){
   if(el.closest(".cardactions .arrow"))return;
   // Keep the homepage offer close control interactive in the editor preview.
   // Closing the popup reveals the page underneath so its background image can be selected.
-  if(el.closest(".offerPopupClose"))return;
+  const offerClose=el.closest(".offerPopupClose");
+  if(offerClose){
+    e.preventDefault();e.stopPropagation();
+    const backdrop=offerClose.closest(".offerPopupBackdrop");
+    if(backdrop)backdrop.remove();
+    return;
+  }
   e.preventDefault();e.stopPropagation();
   const sel=selectorFor(el);if(!sel)return;
   const cfg=pageData().elements?.[sel]||{};
