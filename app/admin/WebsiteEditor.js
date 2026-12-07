@@ -92,7 +92,7 @@ export default function WebsiteEditor({pin}){
   setSelected({selector:sel,tag:el.tagName,label:elementLabel(el),isMedia,isBackgroundMedia,x:match?Number(match[1]):0,y:match?Number(match[2]):0});
   setText(cfg.text!=null?cfg.text:(el.tagName==="IMG"?el.alt||"":el.tagName==="VIDEO"?"":el.innerText||""));setListItem("");
   const bgMatch=computed.backgroundImage.match(/url\(["']?(.*?)["']?\)/);
-  setSrc(cfg.src||el.currentSrc||el.src||(bgMatch?bgMatch[1]:""));setHref(cfg.href||el.href||"");setHidden(cfg.hidden===true);setStyles({...readStyles(el),...(cfg.styles||{})});
+  setSrc(cfg.src||el.currentSrc||el.src||(bgMatch?bgMatch[1]:""));setHref(cfg.href||el.href||"");setHidden(cfg.hidden===true);const nextStyles={...readStyles(el),...(cfg.styles||{})};setStyles(nextStyles);const pos=String(nextStyles.objectPosition||"50% 50%").match(/([\d.]+)%?\s+([\d.]+)%?/);if(pos){setImageX(Math.max(0,Math.min(100,Number(pos[1]))));setImageY(Math.max(0,Math.min(100,Number(pos[2]))))}
   clearOutline(el.ownerDocument);el.setAttribute("data-editor-selected","true");el.style.outline="2px solid #b88b6a";
  }
  function updateCfg(patch){
