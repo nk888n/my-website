@@ -18,7 +18,7 @@ function readStyles(el){const s=el?.style||{};return{color:s.color||"",backgroun
 
 export default function WebsiteEditor({pin}){
  const iframeRef=useRef(null),fileRef=useRef(null),uploadKind=useRef("image"),dragRef=useRef(null),pastRef=useRef([]),futureRef=useRef([]),lastContentRef=useRef(null),suppressHistoryRef=useRef(false);
- const [page,setPage]=useState("/"),[content,setContent]=useState({pages:{},globals:{}}),[selected,setSelected]=useState(null),[saving,setSaving]=useState(false),[msg,setMsg]=useState(""),[dirty,setDirty]=useState(false),[text,setText]=useState(""),[listItem,setListItem]=useState(""),[src,setSrc]=useState(""),[href,setHref]=useState(""),[hidden,setHidden]=useState(false),[styles,setStyles]=useState(readStyles(null)),[addHtml,setAddHtml]=useState("<div style='padding:30px;text-align:center'>New section</div>"),[previewMode,setPreviewMode]=useState("desktop"),[historyVersion,setHistoryVersion]=useState(0);
+ const [page,setPage]=useState("/"),[content,setContent]=useState({pages:{},globals:{}}),[selected,setSelected]=useState(null),[saving,setSaving]=useState(false),[msg,setMsg]=useState(""),[dirty,setDirty]=useState(false),[text,setText]=useState(""),[listItem,setListItem]=useState(""),[src,setSrc]=useState(""),[href,setHref]=useState(""),[hidden,setHidden]=useState(false),[styles,setStyles]=useState(readStyles(null)),[addHtml,setAddHtml]=useState("<div style='padding:30px;text-align:center'>New section</div>"),[previewMode,setPreviewMode]=useState("desktop"),[historyVersion,setHistoryVersion]=useState(0),[frameVersion,setFrameVersion]=useState(0);
 
  useEffect(()=>{fetch("/api/site-content",{cache:"no-store"}).then(r=>r.json()).then(j=>{const initial=j.content||{pages:{},globals:{}};lastContentRef.current=initial;setContent(initial)}).catch(()=>{})},[]);
  useEffect(()=>{if(lastContentRef.current===null){lastContentRef.current=content;return}if(suppressHistoryRef.current){suppressHistoryRef.current=false;lastContentRef.current=content;return}if(lastContentRef.current!==content){pastRef.current=[...pastRef.current.slice(-49),lastContentRef.current];futureRef.current=[];lastContentRef.current=content;setHistoryVersion(v=>v+1)}},[content]);
@@ -52,8 +52,7 @@ export default function WebsiteEditor({pin}){
  function onLoad(){
   const doc=iframeRef.current?.contentDocument;if(!doc)return;
   applyPreview();
-  doc.addEventListener("click",handleClick,true);
-  doc.addEventListener("pointerdown",handleCanvasPointerDown,true);
+  setFrameVersion(v=>v+1);
  }
  function handleCanvasPointerDown(e){
   if(e.button!==0||!selected)return;const target=e.target?.closest?.("*");if(!target||selectorFor(target)!==selected.selector)return;
@@ -61,6 +60,7 @@ export default function WebsiteEditor({pin}){
   const move=ev=>{const d=dragRef.current;if(!d)return;const x=d.ox+ev.clientX-d.x,y=d.oy+ev.clientY-d.y;const next={...styles,transform:"translate("+x+"px, "+y+"px)"};const node=iframeRef.current?.contentDocument?.querySelector(selected.selector);if(node)node.style.transform=next.transform;setStyles(next);setSelected(v=>({...v,x,y}));updateCfg({styles:next})};
   const doc=target.ownerDocument;const up=()=>{dragRef.current=null;doc.removeEventListener("pointermove",move,true);doc.removeEventListener("pointerup",up,true)};doc.addEventListener("pointermove",move,true);doc.addEventListener("pointerup",up,true);
  }
+ useEffect(()=>{const doc=iframeRef.current?.contentDocument;if(!doc)return;doc.addEventListener("click",handleClick,true);doc.addEventListener("pointerdown",handleCanvasPointerDown,true);return()=>{doc.removeEventListener("click",handleClick,true);doc.removeEventListener("pointerdown",handleCanvasPointerDown,true)}},[frameVersion,selected,styles,content,page]);
  function handleClick(e){
   let el=e.target?.closest?.("*");if(!el||el.closest("[data-site-editor-ignore]"))return;
   const item=el.closest("li");const list=el.closest("ul,ol");if(item)el=item;else if(list)el=list;
@@ -104,7 +104,7 @@ export default function WebsiteEditor({pin}){
  function updateGlobal(k,v){setContent(prev=>({...prev,globals:{...(prev.globals||{}),[k]:v}}));const root=iframeRef.current?.contentDocument?.documentElement;if(root){const map={background:"--bg",surface:"--cream",text:"--ink",muted:"--muted",primary:"--rose",accent:"--gold",border:"--line",danger:"--danger"};if(map[k])root.style.setProperty(map[k],v)}setDirty(true)}
  function updateStyle(k,v){const next={...styles,[k]:v};setStyles(next);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el)el.style[k]=v||"";updateCfg({styles:next})}
  function addListItem(){if(!selected||!["UL","OL"].includes(selected.tag))return;const value=listItem.trim();if(!value)return;const el=iframeRef.current?.contentDocument?.querySelector(selected.selector);if(el){const li=el.ownerDocument.createElement("li");li.textContent=value;li.setAttribute("data-editor-list-item","true");el.appendChild(li)}setContent(prev=>{const pages={...(prev.pages||{})},current={...(pages[page]||{})},elements={...(current.elements||{})},cfg={...(elements[selected.selector]||{})};cfg.appendListItems=[...(cfg.appendListItems||[]),value];elements[selected.selector]=cfg;pages[page]={...current,elements};return {...prev,pages}});setListItem("");setDirty(true);setMsg("List item added. Save changes to publish.")}
- function changeText(v){if(["UL","OL"].includes(selected?.tag))return;setText(v);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el&&!["IMG","VIDEO","INPUT","TEXTAREA","SELECT","OPTION"].includes(el.tagName))el.textContent=v;updateCfg({text:v})}
+ function changeText(v){if(["UL","OL"].includes(selected?.tag))return;setText(v);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el&&!["IMG","VIDEO","INPUT","TEXTAREA","SELECT","OPTION"].includes(el.tagName)){if(el.children.length===0)el.textContent=v;else{const textNode=[...el.childNodes].find(n=>n.nodeType===3);if(textNode)textNode.nodeValue=v;else el.insertBefore(el.ownerDocument.createTextNode(v),el.firstChild)}}updateCfg({text:v})}
  function changeSrc(v){setSrc(v);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el&&(el.tagName==="IMG"||el.tagName==="VIDEO"))el.src=v;else if(el&&selected?.isBackgroundMedia){el.style.backgroundImage=v?`url("${v}")`:"none";}updateCfg(selected?.isBackgroundMedia?{src:v,styles:{...styles,backgroundImage:v?`url("${v}")`:"none"}}:{src:v})}
  function changeHref(v){setHref(v);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el?.tagName==="A")el.href=v;updateCfg({href:v})}
  function toggleHidden(){const v=!hidden;setHidden(v);const el=iframeRef.current?.contentDocument?.querySelector(selected?.selector);if(el)el.style.display=v?"none":"";updateCfg({hidden:v})}
