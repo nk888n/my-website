@@ -99,8 +99,17 @@ export default function WebsiteEditor({pin}){
  function openUpload(kind){uploadKind.current=kind;fileRef.current?.click()}
  async function upload(e){
   const file=e.target.files?.[0];e.target.value="";if(!file)return;
-  const form=new FormData();form.append("file",file);setMsg("Uploading…");
-  try{const r=await fetch("/api/admin/site-content/upload",{method:"POST",headers:{"x-admin-pin":pin},body:form});const j=await r.json();if(!r.ok)throw Error(j.error||"Upload failed");changeSrc(j.url);setMsg("Media uploaded ✓")}catch(err){setMsg(err.message)}
+  const isImage=uploadKind.current==="image";
+  const form=new FormData();form.append("file",file);
+  if(isImage)form.append("filename",file.name.replace(/\\.[^.]+$/,""));
+  setMsg(isImage?"Uploading image to GitHub…":"Uploading video…");
+  try{
+   const endpoint=isImage?"/api/admin/upload-image":"/api/admin/site-content/upload";
+   const r=await fetch(endpoint,{method:"POST",headers:{"x-admin-pin":pin},body:form});
+   const j=await r.json();if(!r.ok)throw Error(j.error||"Upload failed");
+   changeSrc(j.url);
+   setMsg(isImage?"Image saved to GitHub ✓ Save changes to publish the page update.":"Video uploaded ✓ Save changes to publish the page update.");
+  }catch(err){setMsg(err.message)}
  }
  function addBlock(){
   const parent=selected?.selector||"main",block={id:Date.now().toString(36)+Math.random().toString(36).slice(2),html:addHtml};
