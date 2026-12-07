@@ -1597,3 +1597,35 @@
   filter: none !important;
   transition: none !important;
 }
+
+
+/* Shopify-inspired visual editor workspace */
+.siteEditor{padding:16px!important;background:#f6f5f3!important;border:1px solid #e5e1dd!important}
+.siteEditorHead{padding:8px 4px 14px!important;border-bottom:1px solid #e5e1dd!important}
+.siteEditorHead h3{font-size:19px!important;letter-spacing:-.02em}
+.siteEditorActions{flex-wrap:wrap;gap:7px!important}
+.siteEditorLayout{grid-template-columns:240px minmax(0,1fr) 310px!important;gap:10px!important;align-items:stretch}
+.editorLayers{display:flex;flex-direction:column;min-width:0;max-height:720px;overflow:hidden;background:#fff;border:1px solid #e4e0dc;border-radius:9px}
+.editorLayersHead{display:flex;align-items:center;justify-content:space-between;padding:15px 13px 8px}
+.editorLayersHead h4{margin:0;font-size:13px;color:#302c29}
+.editorLayersHead span{font-size:10px;color:#8a817a;background:#f3f1ef;padding:4px 7px;border-radius:20px}
+.editorLayers>p{margin:0;padding:0 13px 12px;color:#91877f;font-size:11px;line-height:1.45;border-bottom:1px solid #eeeae6}
+.editorLayerList{overflow:auto;padding:7px;display:grid;gap:3px;align-content:start}
+.editorLayerList>button{display:flex;align-items:center;gap:9px;text-align:left;width:100%;min-width:0;padding:8px;border:1px solid transparent;border-radius:6px;background:transparent;color:#514a45;cursor:pointer}
+.editorLayerList>button:hover{background:#f7f4f1}
+.editorLayerList>button.active{background:#f4e9e8;border-color:#d8b9b8;color:#713f45}
+.editorLayerList>button>span:last-child{display:grid;gap:2px;min-width:0}
+.editorLayerList b{font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editorLayerList small{font-size:9px;color:#9b9088;text-transform:uppercase;letter-spacing:.07em}
+.editorLayerIcon{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:5px;background:#f3f0ed;color:#786c64;font-size:13px}
+.editorLayersFoot{margin-top:auto;padding:12px;border-top:1px solid #eeeae6;color:#948981;font-size:10px;line-height:1.5}
+.siteEditorPreview{border:1px solid #e2ded9!important;border-radius:9px;background:#ebe8e4!important;padding:12px!important;min-width:0}
+.siteEditorPreview iframe{border-radius:4px;box-shadow:0 3px 15px rgba(30,20,15,.09)}
+.siteEditorPanel{border:1px solid #e4e0dc!important;border-radius:9px;background:#fff!important;padding:15px!important;max-height:720px}
+.siteEditorPanel h4{font-size:13px}
+.siteEditorPanel label{font-size:11px}
+.siteEditorPanel input:not([type=color]),.siteEditorPanel textarea,.siteEditorPanel select{border-radius:6px!important;border:1px solid #ded9d4!important;background:#fff!important}
+.siteEditorActions .btn{min-height:38px;padding:0 14px;border-radius:6px}
+.siteEditorActions .textButton{min-height:36px;padding:0 12px;border:1px solid #ded9d4;border-radius:6px;background:#fff;color:#4b413b;font-size:11px}
+@media(max-width:1100px){.siteEditorLayout{grid-template-columns:190px minmax(0,1fr)!important}.siteEditorPanel{grid-column:1/-1;max-height:none}.editorLayers{max-height:720px}}
+@media(max-width:700px){.siteEditorLayout{grid-template-columns:1fr!important}.editorLayers{max-height:250px}.siteEditorPreview{min-height:560px}.siteEditorPreview iframe{height:650px}.siteEditorPanel{grid-column:auto}.siteEditorActions{width:100%}}
