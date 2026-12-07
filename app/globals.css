@@ -1558,3 +1558,21 @@
   .holidayHero:hover .holidayHeroPortrait,.holidayHero.active .holidayHeroPortrait{transform:translate(50%,0)!important}
   .holidayHero .hero-content{left:7%!important;right:7%!important;bottom:28px!important;width:auto!important}
 }
+
+
+/* Visual editor responsive preview and section manager */
+.editorViewSwitch{display:flex;border:1px solid var(--line);background:#fff}
+.editorViewSwitch button{border:0;background:transparent;padding:8px 10px;font-size:11px;cursor:pointer;color:var(--muted)}
+.editorViewSwitch button.active{background:var(--rose);color:#fff}
+.siteEditorPreview{display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:10px;min-width:0}
+.siteEditorPreview iframe{height:720px;border:1px solid var(--line);background:#fff;transition:width .2s ease}
+.siteEditorPreview.desktopPreview iframe{width:100%}
+.siteEditorPreview.mobilePreview iframe{width:390px;max-width:100%;height:720px;border-radius:18px;box-shadow:0 0 0 5px #ded7d2}
+.editorBlockManager{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.editorBlockManager h4{margin:0}
+.editorBlockRow{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);background:#fff;padding:7px 8px;font-size:11px}
+.editorBlockRow>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editorBlockRow>div{display:flex;gap:3px;flex-shrink:0}
+.editorBlockRow button{border:1px solid var(--line);background:#faf8f6;min-width:25px;height:25px;cursor:pointer}
+.editorBlockRow button:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:900px){.siteEditorLayout{grid-template-columns:1fr}.siteEditorPanel{max-height:none}.siteEditorHead{align-items:flex-start;flex-direction:column}.siteEditorActions{flex-wrap:wrap}}
