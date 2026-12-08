@@ -4,7 +4,7 @@ import {DateTime} from "luxon";
 import {createClient} from "@supabase/supabase-js";
 import {sendMail} from "../../../lib/mailer";
 import {business,findService,findAddon,facialTreatments,bodyTreatments,eyebrow} from "../../../lib/services";
-const OPEN_MINUTES=480,CLOSE_MINUTES=1140,SLOT_MINUTES=30,BUFFER_MINUTES=30;
+const OPEN_MINUTES=480,CLOSE_MINUTES=1200,SLOT_MINUTES=30,BUFFER_MINUTES=30;
 const db=()=>createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}});
 const esc=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const digits=v=>String(v||"").replace(/\D/g,"");
