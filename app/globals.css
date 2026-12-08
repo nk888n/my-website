@@ -1658,3 +1658,72 @@
 /* Christmas discovery banner and VIP service cards */
 .christmasOffersNotice{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:26px 0 38px;padding:25px 18px;text-align:center;overflow:hidden;border:1px solid #caa35d;background:linear-gradient(115deg,#5a1727,#842b35 48%,#4d1725);color:#fff4df;box-shadow:0 8px 28px rgba(91,23,37,.18)}.christmasOffersNotice:before{content:"";position:absolute;inset:5px;border:1px solid rgba(232,197,125,.45);pointer-events:none}.christmasNoticeLights{color:#ffe6a3;letter-spacing:12px;text-shadow:0 0 5px #ffe9a6,0 0 13px #e5bd68;animation:valeChristmasLights 1.3s ease-in-out infinite alternate}.christmasOffersNotice strong{font:400 clamp(23px,3vw,32px) Georgia,serif;letter-spacing:.02em}.christmasOffersNotice>span:not(.christmasNoticeLights){font-size:13px;color:#f4dfc9}.christmasOffersNotice b{margin-top:4px;color:#f3d58d;font-size:10px;letter-spacing:.18em}.christmasVipServiceCard{border:2px solid #c9a45e!important;box-shadow:0 0 0 2px rgba(212,174,91,.16),0 0 22px rgba(222,179,91,.28),0 10px 30px rgba(91,23,37,.13)!important;background:linear-gradient(145deg,#fffaf0,#f5e8d6)!important}.christmasVipServiceCard:after{content:"✦ VIP ✦";position:absolute;z-index:7;top:12px;right:12px;padding:6px 9px;background:linear-gradient(100deg,#651b2b,#a12d3c);border:1px solid #e2c17c;color:#ffedbd;font-size:9px;font-weight:800;letter-spacing:.17em;box-shadow:0 0 13px rgba(236,190,95,.7)}.vipChristmasLights{position:absolute;z-index:8;top:0;left:0;right:0;height:19px;display:flex;justify-content:space-around;pointer-events:none}.vipChristmasLights i{width:7px;height:7px;margin-top:5px;border-radius:50%;background:#ffe9a1;box-shadow:0 0 5px 2px #f7d477,0 0 12px 4px rgba(255,214,119,.7);animation:valeChristmasLights 1s ease-in-out infinite alternate}.vipChristmasLights i:nth-child(3n){background:#c52c3e;box-shadow:0 0 6px 2px #df5360,0 0 12px 4px rgba(215,54,69,.55)}.vipChristmasLights i:nth-child(3n + 1){background:#2e8054;box-shadow:0 0 6px 2px #5ab47b,0 0 12px 4px rgba(57,148,92,.55)}.christmasBookingButton,.btn.christmasBookingButton{background:linear-gradient(105deg,#741d2d,#a72f3e 55%,#741d2d)!important;border:1px solid #c99d61!important;color:#fff4e4!important;box-shadow:0 4px 14px rgba(112,25,42,.22);letter-spacing:.12em}.christmasBookingButton:hover{filter:brightness(1.08);box-shadow:0 0 16px rgba(207,165,88,.4)}
 @media(prefers-reduced-motion:reduce){.christmasNoticeLights,.vipChristmasLights i{animation:none}}
+
+
+/* Mobile VIP package headers: keep the package number on the image and the VIP ribbon inside the text panel */
+@media screen and (max-width:700px){
+  .offersPublicGrid .offerPublicCardVip .offerPackageNumber{
+    top:12px!important;
+    left:12px!important;
+    right:auto!important;
+    max-width:calc(40% - 22px)!important;
+    box-sizing:border-box!important;
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    gap:5px!important;
+    padding:7px 8px!important;
+    font-size:8px!important;
+    line-height:1.2!important;
+    letter-spacing:.1em!important;
+    white-space:nowrap!important;
+  }
+  .offersPublicGrid .offerPublicCardVip .packageVipTag{
+    margin-left:0!important;
+    padding:3px 6px!important;
+    font-size:7px!important;
+    line-height:1.2!important;
+    letter-spacing:.1em!important;
+    white-space:nowrap!important;
+  }
+  .offersPublicGrid .offerPublicCardVip .offerPublicBody{
+    min-width:0!important;
+    padding-top:14px!important;
+  }
+  .offersPublicGrid .offerPublicCardVip .vipOfferRibbon{
+    display:flex!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    align-self:stretch!important;
+    justify-content:center!important;
+    text-align:center!important;
+    white-space:normal!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+    line-height:1.25!important;
+    font-size:7.5px!important;
+    letter-spacing:.08em!important;
+    padding:8px 6px!important;
+    margin:0 0 10px!important;
+  }
+}
+@media screen and (max-width:380px){
+  .offersPublicGrid .offerPublicCardVip .offerPackageNumber{
+    max-width:calc(38% - 18px)!important;
+    left:8px!important;
+    top:10px!important;
+    padding:6px 6px!important;
+    font-size:7px!important;
+  }
+  .offersPublicGrid .offerPublicCardVip .packageVipTag{
+    font-size:6.5px!important;
+    padding:3px 5px!important;
+  }
+  .offersPublicGrid .offerPublicCardVip .vipOfferRibbon{
+    font-size:7px!important;
+    letter-spacing:.04em!important;
+    padding:7px 4px!important;
+  }
+}
