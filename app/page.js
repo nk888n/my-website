@@ -25,9 +25,9 @@ export default function Home() {
       <HomeHeroWithAds />
 
       <div className="holidayThreePineDivider" aria-hidden="true">
-        <img className="holidayPineSide holidayPineSideLeft" src="/christmas/vb-christmas-corner.webp" alt="" />
-        <img className="holidayPineCenter" src="/christmas/vb-christmas-corner.webp" alt="" />
-        <img className="holidayPineSide holidayPineSideRight" src="/christmas/vb-christmas-corner.webp" alt="" />
+        <img className="holidayPineSide holidayPineSideLeft" src="https://images.unsplash.com/photo-1765465428075-9c827adcfdc4?auto=format&fit=crop&w=1800&q=82" alt="" />
+        <img className="holidayPineCenter" src="https://images.unsplash.com/photo-1765465428075-9c827adcfdc4?auto=format&fit=crop&w=1800&q=82" alt="" />
+        <img className="holidayPineSide holidayPineSideRight" src="https://images.unsplash.com/photo-1765465428075-9c827adcfdc4?auto=format&fit=crop&w=1800&q=82" alt="" />
       </div>
 
       <section className="intro holidayIntro">
