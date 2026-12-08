@@ -24,11 +24,7 @@ export default function Home() {
       <OffersPopup />
       <HomeHeroWithAds />
 
-      <div className="holidayThreePineDivider" aria-hidden="true">
-        <img className="holidayPineSide holidayPineSideLeft" src="/vale-experience-1.jpg" alt="" />
-        <img className="holidayPineCenter" src="/vale-experience-2.jpg" alt="" />
-        <img className="holidayPineSide holidayPineSideRight" src="/vale-experience-3.jpg" alt="" />
-      </div>
+      
 
       <section className="intro holidayIntro">
         <ChristmasCorner className="holidayIntroCorner holidayIntroCornerLeft" image="wreath" />
