@@ -81,7 +81,7 @@ body:has(.holidayHome) .footer:before,body:has(.holidayHome) .footer:after{width
 
 /* Three balanced Christmas pine clusters across the hero-to-intro transition */
 .holidayThreePineDivider{position:relative!important;z-index:20!important;height:0!important;width:100%!important;pointer-events:none!important}
-.holidayThreePineDivider img{position:absolute!important;display:block!important;object-fit:contain!important;filter:drop-shadow(0 7px 9px rgba(40,28,16,.22))!important}
+.holidayThreePineDivider img{position:absolute!important;display:block!important;object-fit:cover!important;filter:drop-shadow(0 7px 9px rgba(40,28,16,.22))!important}
 .holidayPineCenter{width:clamp(280px,43vw,590px)!important;height:clamp(125px,17vw,220px)!important;left:50%!important;top:-92px!important;transform:translateX(-50%)!important;z-index:3!important}
 .holidayPineSide{width:clamp(150px,23vw,310px)!important;height:clamp(95px,12vw,160px)!important;top:-56px!important;z-index:2!important}
 .holidayPineSideLeft{left:clamp(0px,3.5vw,55px)!important;transform:rotate(-5deg)!important}
